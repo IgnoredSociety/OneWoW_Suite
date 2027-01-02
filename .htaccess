@@ -1,0 +1,12 @@
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteBase /
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(ko|fr|de|es|es-mx|ru|zh-cn|zh-tw|pt|it)/changelog/r[0-9][0-9a-z.-]*/index\.html$ /$1/changelog/release/index.html [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^changelog/r[0-9][0-9a-z.-]*/index\.html$ /changelog/release/index.html [L]
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?]
+RewriteRule ^(.*)index\.html$ /$1 [R=301,L]

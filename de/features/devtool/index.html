@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WoW Addon Developer Tools | OneWoW</title>
+  <meta name="description" content="Optional inspector for frames, events, errors, and UI assets. For addon work, not required to play.">
+  <link rel="canonical" href="https://onewow.net/de/features/devtool/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneWoW">
+  <meta property="og:title" content="WoW Addon Developer Tools | OneWoW">
+  <meta property="og:description" content="Optional inspector for frames, events, errors, and UI assets. For addon work, not required to play.">
+  <meta property="og:url" content="https://onewow.net/de/features/devtool/">
+  <meta property="og:image" content="https://onewow.net/media/brand/onewow_icon.png">
+  <meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="es_MX">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="WoW Addon Developer Tools | OneWoW">
+  <meta name="twitter:description" content="Optional inspector for frames, events, errors, and UI assets. For addon work, not required to play.">
+  <meta name="twitter:image" content="https://onewow.net/media/brand/onewow_icon.png">
+  <link rel="icon" href="../../../media/brand/neutral-mini.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+<link rel="alternate" hreflang="en" href="https://onewow.net/features/devtool/">
+  <link rel="alternate" hreflang="ko" href="https://onewow.net/ko/features/devtool/">
+  <link rel="alternate" hreflang="fr" href="https://onewow.net/fr/features/devtool/">
+  <link rel="alternate" hreflang="de" href="https://onewow.net/de/features/devtool/">
+  <link rel="alternate" hreflang="es" href="https://onewow.net/es/features/devtool/">
+  <link rel="alternate" hreflang="es-MX" href="https://onewow.net/es-mx/features/devtool/">
+  <link rel="alternate" hreflang="ru" href="https://onewow.net/ru/features/devtool/">
+  <link rel="alternate" hreflang="zh-CN" href="https://onewow.net/zh-cn/features/devtool/">
+  <link rel="alternate" hreflang="zh-TW" href="https://onewow.net/zh-tw/features/devtool/">
+  <link rel="alternate" hreflang="pt-BR" href="https://onewow.net/pt/features/devtool/">
+  <link rel="alternate" hreflang="it" href="https://onewow.net/it/features/devtool/">
+  <link rel="alternate" hreflang="x-default" href="https://onewow.net/features/devtool/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://onewow.net/#org","name":"OneWoW","legalName":"Ignored Society LLC","url":"https://onewow.net/","logo":"https://onewow.net/media/brand/onewow_icon.png","sameAs":["https://github.com/IgnoredSociety/OneWoW_Suite","https://www.curseforge.com/wow/addons/onewow-core-notes-alt-tracker-qol","https://discord.gg/6vnabDVnDu","https://app.onewow.net"]},{"@type":"SoftwareApplication","@id":"https://onewow.net/#app","name":"OneWoW","applicationCategory":"GameApplication","operatingSystem":"World of Warcraft Retail 12.1+","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://onewow.net/","downloadUrl":"https://github.com/IgnoredSociety/OneWoW_Suite/releases/download/current-release/OneWoW-Suite-Current.zip","softwareVersion":"R7.2612.2922","description":"Modular WoW Retail addons in one hub: alt tracker, catalog, quests, bags, and QoL. Public source. Enable only what you use.","author":{"@id":"https://onewow.net/#org"},"codeRepository":"https://github.com/IgnoredSociety/OneWoW_Suite"},{"@type":"WebPage","url":"https://onewow.net/de/features/devtool/","name":"WoW Addon Developer Tools | OneWoW","description":"Optional inspector for frames, events, errors, and UI assets. For addon work, not required to play.","isPartOf":{"@type":"WebSite","name":"OneWoW","url":"https://onewow.net/"}}]}</script>
+</head>
+<body data-locale="../../" data-root="../../../" data-live-loading="Lade die neuesten Hinweise von GitHub..." data-live-error="GitHub nicht erreichbar. Zeige die zuletzt erzeugten Hinweise.">
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../../index.html">
+        <img class="brand-logo" src="../../../media/brand/neutral-mini.png" alt="" width="36" height="36">
+        <span class="brand-name">OneWoW</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../../index.html">Start</a>
+        <a href="../../features/index.html" class="is-on">Funktionen</a>
+        <a class="nav-ext" href="https://app.onewow.net" rel="noopener">Arsenal</a>
+        <a href="../../docs/install/index.html">Doku</a>
+        <a href="../../changelog/index.html">Änderungen</a>
+        <a href="../../download/index.html">Download</a>
+        <a href="../../support/index.html">Support</a>
+      </nav>
+      <details class="lang"><summary>Deutsch</summary><div class="lang-menu"><a href="../../../features/devtool/index.html">English</a><a href="../../../ko/features/devtool/index.html">한국어</a><a href="../../../fr/features/devtool/index.html">Français</a><a href="../../../de/features/devtool/index.html" class="is-on">Deutsch</a><a href="../../../es/features/devtool/index.html">Español</a><a href="../../../es-mx/features/devtool/index.html">Español (América)</a><a href="../../../ru/features/devtool/index.html">Русский</a><a href="../../../zh-cn/features/devtool/index.html">简体中文</a><a href="../../../zh-tw/features/devtool/index.html">繁體中文</a><a href="../../../pt/features/devtool/index.html">Português</a><a href="../../../it/features/devtool/index.html">Italiano</a></div></details>
+    </div>
+  </header>
+  <main id="main">
+<article class="page wrap">
+  <header class="page-head">
+    <p class="eyebrow">Funktionen</p>
+    <h1>DevTools</h1>
+    
+  </header>
+<section class="shots" data-slot="devtool"><h2>Screenshots</h2><p class="shots-empty muted">Screenshots erscheinen hier, sobald wir welche haben.</p></section>
+  <div class="prose">
+<p><strong>OneWoW DevTools</strong> ist ein optionaler <strong>Entwickler-Inspektor</strong>. Er ist für Addon-Arbeit, UI-Prüfen und Fehlersuche da — zum Spielen nicht nötig.</p>
+<p><strong>Voraussetzung:</strong> <a href="../../index.html">OneWoW</a>-Kern. <strong>DevTools</strong> unter <a href="../../docs/getting-started/index.html">Funktionen verwalten</a> aktivieren (liegt in der Werkzeuggruppe, nicht in der normalen Funktionsliste).</p>
+<p><strong>Öffnen:</strong> <code>/1wdt</code> (siehe <a href="../../docs/slash-commands/index.html">Slash-Befehle</a>)</p>
+<p>Das Fenster ist skalierbar. Größe und Position bleiben erhalten. Es <strong>schließt sich, wenn Ihr in den Kampf geht</strong>.</p>
+<hr>
+<h2>Für wen das ist</h2>
+<ul>
+<li>Addon-Autoren, die Frames, Events oder Lua-Fehler prüfen müssen</li>
+<li>UI-Tüftler, die Texturen, Schriften und Farben durchsehen</li>
+<li>Jeder, der einen Konflikt oder einen Lua-Fehler jagt</li>
+</ul>
+<p>Wenn Ihr nur Bags, QoL und den Rest der Spieler-Suite wollt, DevTools auslassen.</p>
+<hr>
+<h2>Was Ihr tun könnt</h2>
+<p>Tabs in dieser Reihenfolge: <strong>Frame</strong>, <strong>Events</strong>, <strong>Errors</strong>, <strong>Monitor</strong>, <strong>Globals</strong>, <strong>Textures</strong>, <strong>Fonts</strong>, <strong>Sounds</strong>, <strong>Colors</strong>, <strong>Layout</strong>, <strong>Editor</strong>, <strong>Settings</strong>.</p>
+<h3>Frame</h3>
+<p>Einen Frame unter dem Cursor wählen, den Eltern-/Kind-Baum durchlaufen, nach Name suchen und Details kopieren. Kampfgeheimnisse (12.0+) sind maskiert, wenn sie nicht gelesen werden können.</p>
+<h3>Events</h3>
+<p>Ein Live-Event-Protokoll starten, pausieren und filtern. Optionaler Firehose (alle Events — laut).</p>
+<h3>Errors</h3>
+<p>Lua-Fehler der Sitzung mit Stacktraces und Kopieren. Optionale schwebende DEVMODE-Liste (<code>/1wdt devmode</code>). Ist <strong>!BugGrabber</strong> installiert, erscheinen dieselben Treffer hier.</p>
+<h3>Monitor</h3>
+<p>Speicher pro Addon und optionale CPU- / Engine-Profiler-Spalten.</p>
+<h3>Globals</h3>
+<p>Globals, <code>Enum</code>-Tabellen und Addon-Daten durchsehen. Lesezeichen und Kopierhelfer. Geheimnisse bleiben maskiert.</p>
+<h3>Textures, Fonts, Sounds, Colors, Layout</h3>
+<p>Atlanten, Schrift-Objekte, Sounds, Farbwähler und ein Bildschirmraster durchsehen.</p>
+<h3>Editor</h3>
+<p>Lua-Schnipsel im Spiel. <strong>Run</strong> führt Addon-Lua aus — nur Code ausführen, den Ihr versteht.</p>
+<h3>Settings</h3>
+<p>Design, Sprache (alle 11 Suite-Sprachen) und Minikarten-Schaltfläche.</p>
+<hr>
+<h2>Tipps</h2>
+<ul>
+<li>Nur einschalten, wenn Ihr es braucht. Es ist ein Werkzeug, kein Teil des normalen Spieler-Sets.</li>
+<li>Das Fenster bleibt im Kampf nicht offen.</li>
+<li>Fehler und Frame-Details sind von hier sicherer zu kopieren als aus Chat-Spam.</li>
+</ul>
+<h2>Siehe auch</h2>
+<ul>
+<li><a href="../../docs/getting-started/index.html">Erste Schritte</a></li>
+<li><a href="../../docs/slash-commands/index.html">Slash-Befehle</a></li>
+<li><a href="../../docs/developers/index.html">Entwickler</a></li>
+</ul>
+  </div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div class="foot-brand-row">
+        <img src="../../../media/brand/neutral-mini.png" alt="" width="28" height="28">
+        <div>
+          <p class="foot-brand">OneWoW</p>
+          <p class="muted">World of Warcraft Retail-Addon-Suite. Nur einschalten, was ihr nutzt.</p>
+          <p class="muted footer-legal">Copyright 2026 Ignored Society LLC. All rights reserved. OneWoW is not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="../../about/index.html">Ueber uns</a>
+        <a href="https://app.onewow.net" rel="noopener">Arsenal</a>
+        <a href="../../compare/index.html">Vergleich</a>
+        <a href="../../support/index.html">Support</a>
+        <a href="../../download/index.html">Download</a>
+        <a href="https://discord.gg/6vnabDVnDu" rel="noopener">Discord</a>
+        <a href="https://www.curseforge.com/wow/addons/onewow-core-notes-alt-tracker-qol" rel="noopener">CurseForge</a>
+        <a href="https://github.com/IgnoredSociety/OneWoW_Suite" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../js/site.js"></script>
+</body>
+</html>

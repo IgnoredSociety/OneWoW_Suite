@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OneWoW bags search syntax</title>
+  <meta name="description" content="Search language for OneWoW Bags: quality, slot, #keywords, and filters.">
+  <link rel="canonical" href="https://onewow.net/fr/docs/search-syntax/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneWoW">
+  <meta property="og:title" content="OneWoW bags search syntax">
+  <meta property="og:description" content="Search language for OneWoW Bags: quality, slot, #keywords, and filters.">
+  <meta property="og:url" content="https://onewow.net/fr/docs/search-syntax/">
+  <meta property="og:image" content="https://onewow.net/media/brand/onewow_icon.png">
+  <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="es_MX">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OneWoW bags search syntax">
+  <meta name="twitter:description" content="Search language for OneWoW Bags: quality, slot, #keywords, and filters.">
+  <meta name="twitter:image" content="https://onewow.net/media/brand/onewow_icon.png">
+  <link rel="icon" href="../../../media/brand/neutral-mini.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+<link rel="alternate" hreflang="en" href="https://onewow.net/docs/search-syntax/">
+  <link rel="alternate" hreflang="ko" href="https://onewow.net/ko/docs/search-syntax/">
+  <link rel="alternate" hreflang="fr" href="https://onewow.net/fr/docs/search-syntax/">
+  <link rel="alternate" hreflang="de" href="https://onewow.net/de/docs/search-syntax/">
+  <link rel="alternate" hreflang="es" href="https://onewow.net/es/docs/search-syntax/">
+  <link rel="alternate" hreflang="es-MX" href="https://onewow.net/es-mx/docs/search-syntax/">
+  <link rel="alternate" hreflang="ru" href="https://onewow.net/ru/docs/search-syntax/">
+  <link rel="alternate" hreflang="zh-CN" href="https://onewow.net/zh-cn/docs/search-syntax/">
+  <link rel="alternate" hreflang="zh-TW" href="https://onewow.net/zh-tw/docs/search-syntax/">
+  <link rel="alternate" hreflang="pt-BR" href="https://onewow.net/pt/docs/search-syntax/">
+  <link rel="alternate" hreflang="it" href="https://onewow.net/it/docs/search-syntax/">
+  <link rel="alternate" hreflang="x-default" href="https://onewow.net/docs/search-syntax/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://onewow.net/#org","name":"OneWoW","legalName":"Ignored Society LLC","url":"https://onewow.net/","logo":"https://onewow.net/media/brand/onewow_icon.png","sameAs":["https://github.com/IgnoredSociety/OneWoW_Suite","https://www.curseforge.com/wow/addons/onewow-core-notes-alt-tracker-qol","https://discord.gg/6vnabDVnDu","https://app.onewow.net"]},{"@type":"SoftwareApplication","@id":"https://onewow.net/#app","name":"OneWoW","applicationCategory":"GameApplication","operatingSystem":"World of Warcraft Retail 12.1+","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://onewow.net/","downloadUrl":"https://github.com/IgnoredSociety/OneWoW_Suite/releases/download/current-release/OneWoW-Suite-Current.zip","softwareVersion":"R7.2612.2922","description":"Modular WoW Retail addons in one hub: alt tracker, catalog, quests, bags, and QoL. Public source. Enable only what you use.","author":{"@id":"https://onewow.net/#org"},"codeRepository":"https://github.com/IgnoredSociety/OneWoW_Suite"},{"@type":"WebPage","url":"https://onewow.net/fr/docs/search-syntax/","name":"OneWoW bags search syntax","description":"Search language for OneWoW Bags: quality, slot, #keywords, and filters.","isPartOf":{"@type":"WebSite","name":"OneWoW","url":"https://onewow.net/"}}]}</script>
+</head>
+<body data-locale="../../" data-root="../../../" data-live-loading="Chargement des notes depuis GitHub..." data-live-error="GitHub est injoignable. Affichage des notes deja generees.">
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../../index.html">
+        <img class="brand-logo" src="../../../media/brand/neutral-mini.png" alt="" width="36" height="36">
+        <span class="brand-name">OneWoW</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../../index.html">Accueil</a>
+        <a href="../../features/index.html">Fonctions</a>
+        <a class="nav-ext" href="https://app.onewow.net" rel="noopener">Armurerie</a>
+        <a href="../../docs/install/index.html" class="is-on">Docs</a>
+        <a href="../../changelog/index.html">Journal</a>
+        <a href="../../download/index.html">Télécharger</a>
+        <a href="../../support/index.html">Support</a>
+      </nav>
+      <details class="lang"><summary>Français</summary><div class="lang-menu"><a href="../../../docs/search-syntax/index.html">English</a><a href="../../../ko/docs/search-syntax/index.html">한국어</a><a href="../../../fr/docs/search-syntax/index.html" class="is-on">Français</a><a href="../../../de/docs/search-syntax/index.html">Deutsch</a><a href="../../../es/docs/search-syntax/index.html">Español</a><a href="../../../es-mx/docs/search-syntax/index.html">Español (América)</a><a href="../../../ru/docs/search-syntax/index.html">Русский</a><a href="../../../zh-cn/docs/search-syntax/index.html">简体中文</a><a href="../../../zh-tw/docs/search-syntax/index.html">繁體中文</a><a href="../../../pt/docs/search-syntax/index.html">Português</a><a href="../../../it/docs/search-syntax/index.html">Italiano</a></div></details>
+    </div>
+  </header>
+  <main id="main">
+<article class="page wrap">
+  <header class="page-head">
+    <p class="eyebrow">Docs</p>
+    <h1>Syntaxe de recherche des sacs</h1>
+    <p class="note">Les docs joueur et le journal sont en anglais. L'habillage suit votre langue.</p>
+  </header>
+
+  <div class="prose">
+<p>One expression language powers the <strong>Bags search bar</strong>, <strong>custom category search rules</strong>, and other OneWoW search UIs (Mail shipments, overlays, AltTracker search, and more). Learn it once; reuse it everywhere those fields appear.</p>
+<blockquote>
+<p><strong>Keywords are English-only.</strong> Tokens like <code>#armor</code> and <code>#epic</code> stay English even if your client is another language. If you paste rules from another addon that used localized keywords, use Bags <strong>Import from…</strong> so they convert to OneWoW’s form.</p>
+</blockquote>
+<p>In search and category edit boxes, prefer single-character operators: <code>|</code> <code>&amp;</code> <code>!</code> (word forms <code>or</code> / <code>and</code> / <code>not</code> also work).</p>
+<hr>
+<h2>Contents</h2>
+<ul>
+<li><a href="#quick-start">Quick start</a></li>
+<li><a href="#saved-searches">Saved searches</a></li>
+<li><a href="#category-shortcuts">Category shortcuts</a></li>
+<li><a href="#text-search">Text search</a></li>
+<li><a href="#operators">Operators</a></li>
+<li><a href="#keywords">Keywords</a></li>
+<li><a href="#property-comparisons">Property comparisons</a></li>
+<li><a href="#item-level-shorthand">Item level shorthand</a></li>
+<li><a href="#combining-examples">Combining examples</a></li>
+</ul>
+<hr>
+<h2>Quick start</h2>
+<table>
+<thead>
+<tr>
+<th>You type</th>
+<th>What it finds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sword</code></td>
+<td>Items with “sword” in the name</td>
+</tr>
+<tr>
+<td><code>#weapon</code></td>
+<td>All weapons</td>
+</tr>
+<tr>
+<td><code>#epic</code></td>
+<td>Epic-quality items</td>
+</tr>
+<tr>
+<td><code>#armor &amp; #epic</code></td>
+<td>Epic armor</td>
+</tr>
+<tr>
+<td><code>#food or #potion</code></td>
+<td>Food or potions</td>
+</tr>
+<tr>
+<td><code>ilvl&gt;=600</code></td>
+<td>Item level 600+</td>
+</tr>
+<tr>
+<td><code>&gt;600</code></td>
+<td>Same (ilvl shorthand)</td>
+</tr>
+<tr>
+<td><code>200-300</code></td>
+<td>Item level between 200 and 300</td>
+</tr>
+<tr>
+<td><code>#haste &amp; ilvl&gt;=600</code></td>
+<td>Haste gear at ilvl 600+</td>
+</tr>
+<tr>
+<td><code>haste&gt;=200</code></td>
+<td>200+ haste rating</td>
+</tr>
+<tr>
+<td><code>vendorprice&gt;100g</code></td>
+<td>Vendor price over 100 gold</td>
+</tr>
+<tr>
+<td><code>&gt;50s</code></td>
+<td>Vendor price over 50 silver (shorthand)</td>
+</tr>
+<tr>
+<td><code>#knowledge</code></td>
+<td>Profession knowledge study items</td>
+</tr>
+<tr>
+<td><code>SAVED(Collected Toys)</code></td>
+<td>Your saved search named “Collected Toys”</td>
+</tr>
+<tr>
+<td><code>CATEGORY(My Decks)</code></td>
+<td>Expands that custom category’s <strong>search</strong> rule</td>
+</tr>
+</tbody>
+</table>
+<p>There is <strong>no</strong> implicit AND between words — write <code>#armor &amp; #epic</code>, not <code>#armor #epic</code>.</p>
+<hr>
+<h2>Saved searches</h2>
+<p>Reuse a named expression anywhere suite search runs:</p>
+<pre><code class="language-text">SAVED(Collected Toys)
+</code></pre>
+<p>Manage shortcuts in <strong>OneWoW Settings → Search Shortcuts</strong>. Bags also has a <strong>Save</strong> control on the search bar.</p>
+<ul>
+<li>Names may use letters, numbers, spaces, <code>-</code>, <code>_</code>, and <code>+</code></li>
+<li>Lookup is case-insensitive</li>
+<li>Nested <code>SAVED(...)</code> is allowed (with a recursion limit)</li>
+<li>Missing or cyclic names match <strong>nothing</strong> (safe fail)</li>
+</ul>
+<hr>
+<h2>Category shortcuts</h2>
+<p>Reference a <strong>custom</strong> category’s search expression by display name:</p>
+<pre><code class="language-text">CATEGORY(My Decks)
+</code></pre>
+<ul>
+<li>Matches items that satisfy that category’s <strong>search rule</strong> — not “would this item land in that category in the bag layout” (pins, priority, and overlays still affect layout separately)</li>
+<li>Only custom categories with a non-empty <strong>search</strong> filter; builtins / type-only / pin-only categories do not expand</li>
+<li><code>!CATEGORY(My Decks)</code> negates that rule</li>
+<li>Requires Bags loaded; otherwise <code>CATEGORY(...)</code> matches nothing</li>
+</ul>
+<hr>
+<h2>Text search</h2>
+<p>Bare words that are not keywords or operators match the <strong>item name</strong> (substring, case-insensitive).</p>
+<table>
+<thead>
+<tr>
+<th>Example</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sword</code></td>
+<td>Names containing “sword”</td>
+</tr>
+<tr>
+<td><code>name~sword</code></td>
+<td>Same, explicit</td>
+</tr>
+<tr>
+<td><code>name~"two words"</code></td>
+<td>Name contains that phrase</td>
+</tr>
+<tr>
+<td><code>~"two words"</code></td>
+<td>Shorthand for <code>name~"two words"</code></td>
+</tr>
+<tr>
+<td><code>name=Hearthstone</code></td>
+<td>Exact name</td>
+</tr>
+<tr>
+<td><code>name!=Hearthstone</code></td>
+<td>Everything except that exact name</td>
+</tr>
+</tbody>
+</table>
+<p>Bare numbers like <code>623</code> or <code>&gt;600</code> are <strong>item level</strong> shorthands, not item IDs. Use <code>id=6948</code> or <code>itemid=6948</code> for IDs.</p>
+<hr>
+<h2>Operators</h2>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>!</code> or <code>not</code></td>
+<td>NOT</td>
+<td><code>!#junk</code></td>
+</tr>
+<tr>
+<td><code>&amp;</code> or <code>and</code></td>
+<td>AND</td>
+<td><code>#armor &amp; #epic</code></td>
+</tr>
+<tr>
+<td><code>\|</code> or <code>or</code></td>
+<td>OR</td>
+<td><code>#food \| #potion</code></td>
+</tr>
+<tr>
+<td><code>( )</code></td>
+<td>Grouping</td>
+<td><code>#hearthstone \| (#armor &amp; #junk)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Precedence: <code>!</code> tightest, then <code>&amp;</code>, then <code>|</code>. Use parentheses when unsure.</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#armor &amp; #epic \| #legendary</code></td>
+<td><code>(#armor &amp; #epic) \| #legendary</code></td>
+</tr>
+<tr>
+<td><code>#armor &amp; (#epic \| #legendary)</code></td>
+<td>Armor that is epic or legendary</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Keywords</h2>
+<p>Keywords start with <code>#</code> and are case-insensitive. Below are the ones most players use; the engine registers more (including profession subclasses, glyph class subtypes, and gem stat subtypes).</p>
+<h3>Quality</h3>
+<table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Aliases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#poor</code></td>
+<td><code>#grey</code>, <code>#gray</code></td>
+</tr>
+<tr>
+<td><code>#common</code></td>
+<td><code>#white</code></td>
+</tr>
+<tr>
+<td><code>#uncommon</code></td>
+<td><code>#green</code></td>
+</tr>
+<tr>
+<td><code>#rare</code></td>
+<td><code>#blue</code></td>
+</tr>
+<tr>
+<td><code>#epic</code></td>
+<td><code>#purple</code></td>
+</tr>
+<tr>
+<td><code>#legendary</code></td>
+<td><code>#orange</code></td>
+</tr>
+<tr>
+<td><code>#artifact</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>#heirloom</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Junk</h3>
+<table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Aliases</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#junk</code></td>
+<td><code>#trash</code></td>
+<td>Poor quality <strong>or</strong> items OneWoW marked as junk</td>
+</tr>
+</tbody>
+</table>
+<p>For gray quality only, use <code>#poor</code> / <code>#grey</code> / <code>#gray</code>.</p>
+<h3>Item type</h3>
+<table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Aliases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#weapon</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>#armor</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>#consumable</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>#container</code></td>
+<td><code>#bag</code></td>
+</tr>
+<tr>
+<td><code>#gem</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>#reagent</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>#tradegoods</code></td>
+<td><code>#tradegood</code></td>
+</tr>
+<tr>
+<td><code>#enhancement</code></td>
+<td><code>#itemenhancement</code></td>
+</tr>
+<tr>
+<td><code>#recipe</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>#tradeskill</code></td>
+<td><code>#profession</code></td>
+</tr>
+<tr>
+<td><code>#key</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>#miscellaneous</code></td>
+<td><code>#misc</code></td>
+</tr>
+<tr>
+<td><code>#quest</code></td>
+<td><code>#questitem</code></td>
+</tr>
+<tr>
+<td><code>#housing</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>#housingdecor</code></td>
+<td><code>#itemdecor</code></td>
+</tr>
+<tr>
+<td><code>#dye</code></td>
+<td><code>#housingdye</code></td>
+</tr>
+<tr>
+<td><code>#glyph</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>#wowtoken</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Consumables</h3>
+<p><code>#potion</code> · <code>#food</code> (<code>#drink</code>) · <code>#flask</code> · <code>#elixir</code> · <code>#bandage</code> · <code>#scroll</code> · <code>#vantusrune</code> · <code>#curio</code> · <code>#utilitycurio</code> · <code>#combatcurio</code> · <code>#explosive</code> · <code>#knowledge</code></p>
+<h3>Equipment</h3>
+<table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Aliases</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#gear</code></td>
+<td><code>#equipment</code>, <code>#equippable</code></td>
+<td>Any equippable item</td>
+</tr>
+<tr>
+<td><code>#set</code></td>
+<td><code>#equipmentset</code></td>
+<td>In an equipment set</td>
+</tr>
+<tr>
+<td><code>#myclass</code></td>
+<td></td>
+<td>Usable by your class (gear or Classes: tokens)</td>
+</tr>
+<tr>
+<td><code>#myspec</code></td>
+<td></td>
+<td>Usable by your current spec</td>
+</tr>
+<tr>
+<td><code>#needsrepair</code></td>
+<td></td>
+<td>Damaged (needs bag slot context)</td>
+</tr>
+<tr>
+<td><code>#broken</code></td>
+<td></td>
+<td>Zero durability (needs bag slot context)</td>
+</tr>
+</tbody>
+</table>
+<p>Armor: <code>#cloth</code> <code>#leather</code> <code>#mail</code> <code>#plate</code> <code>#shield</code> <code>#cosmetic</code> …</p>
+<p>Weapons: <code>#axe</code> <code>#sword</code> <code>#mace</code> <code>#dagger</code> <code>#staff</code> <code>#polearm</code> <code>#bow</code> <code>#gun</code> <code>#crossbow</code> <code>#warglaive</code> <code>#fist</code> <code>#1h</code> <code>#2h</code> … (plus 1H/2H-specific forms like <code>#2hsword</code>)</p>
+<p>Slots: <code>#head</code> <code>#neck</code> <code>#shoulder</code> <code>#chest</code> <code>#waist</code> <code>#legs</code> <code>#feet</code> <code>#wrist</code> <code>#hands</code> <code>#finger</code> <code>#trinket</code> <code>#back</code> <code>#mainhand</code> <code>#offhand</code> <code>#ranged</code> <code>#wand</code> …</p>
+<h3>Binding</h3>
+<table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Aliases</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#soulbound</code></td>
+<td><code>#bound</code>, <code>#bop</code></td>
+<td>Character-bound (not account-bound)</td>
+</tr>
+<tr>
+<td><code>#boe</code></td>
+<td><code>#bindonequip</code></td>
+<td>Bind on Equip (not yet bound)</td>
+</tr>
+<tr>
+<td><code>#boa</code></td>
+<td><code>#accountbound</code>, <code>#warbound</code></td>
+<td>Account / Warband bound</td>
+</tr>
+<tr>
+<td><code>#bou</code></td>
+<td><code>#bindonuse</code></td>
+<td>Bind on Use (not yet bound)</td>
+</tr>
+<tr>
+<td><code>#wue</code></td>
+<td><code>#warbounduntilequip</code></td>
+<td>Warbound until equipped</td>
+</tr>
+</tbody>
+</table>
+<p>These follow the <strong>tooltip’s current bind line</strong> (so something that was BoE and you equipped will match <code>#soulbound</code>, not <code>#boe</code>).</p>
+<h3>Expansion and source</h3>
+<ul>
+<li>Expansions: <code>#currentexpansion</code>, <code>#classic</code>, <code>#tbc</code>, <code>#wotlk</code>, <code>#cata</code>, <code>#mop</code>, <code>#wod</code>, <code>#legion</code>, <code>#bfa</code>, <code>#shadowlands</code>, <code>#dragonflight</code>, <code>#warwithin</code> (<code>#tww</code>), <code>#midnight</code>, …</li>
+<li>Source (from item link creation context, when available): <code>#raid</code> <code>#dungeon</code> <code>#delves</code> <code>#worldquest</code> <code>#pvp</code> <code>#store</code></li>
+</ul>
+<h3>Season</h3>
+<ul>
+<li><code>#currentseason</code> (<code>#activeseason</code>) — gear and tokens for <strong>whatever PvE season is live now</strong>. Last season’s leftover track gear does not match.</li>
+<li><code>#midnights1</code> (<code>#midnightseason1</code>) — Midnight Season 1. Stays Season 1 after Season 2/3 start.</li>
+<li><code>#midnights2</code> (<code>#midnightseason2</code>) — Midnight Season 2. While S2 is live this overlaps <code>#currentseason</code> on that season’s track gear; it is not the same keyword.</li>
+</ul>
+<h3>Collectibles and transmog</h3>
+<table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#toy</code> <code>#mount</code> <code>#pet</code></td>
+<td>Collectible types (<code>#battlepet</code> = <code>#pet</code>)</td>
+</tr>
+<tr>
+<td><code>#collected</code></td>
+<td>You already own/learned it (<code>#collectionknown</code>)</td>
+</tr>
+<tr>
+<td><code>#uncollected</code></td>
+<td>Collectible you are missing (<code>#collectionmissing</code>) — not random non-collectibles</td>
+</tr>
+<tr>
+<td><code>#alreadyknown</code></td>
+<td>Tooltip “Already known” (different from <code>#collected</code>)</td>
+</tr>
+<tr>
+<td><code>#transmog</code></td>
+<td>Has a wardrobe appearance you can collect</td>
+</tr>
+<tr>
+<td><code>#knowntransmog</code> / <code>#unknowntransmog</code></td>
+<td>Appearance collected or not</td>
+</tr>
+<tr>
+<td><code>#ensemble</code></td>
+<td>Teaches a transmog set</td>
+</tr>
+</tbody>
+</table>
+<p>Tip: missing toys → <code>#toy &amp; #uncollected</code>, not bare <code>!#collected</code>.</p>
+<h3>Stats and sockets</h3>
+<ul>
+<li>Primaries: <code>#intellect</code> <code>#agility</code> <code>#strength</code> <code>#stamina</code> (and short aliases)</li>
+<li>Secondaries: <code>#crit</code> <code>#haste</code> <code>#mastery</code> <code>#versatility</code></li>
+<li>Tertiaries: <code>#speed</code> <code>#leech</code> <code>#avoidance</code></li>
+<li>Any socket: <code>#socket</code> · typed: <code>#prismatic</code> <code>#metasocket</code> <code>#redsocket</code> …</li>
+</ul>
+<p>For thresholds use properties: <code>haste&gt;=200</code>.</p>
+<h3>Item state and value</h3>
+<table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#usable</code> / <code>#unusable</code></td>
+<td>Whether you can use it</td>
+</tr>
+<tr>
+<td><code>#combinable</code></td>
+<td>Combine/craft-with-reagents style item</td>
+</tr>
+<tr>
+<td><code>#combineready</code></td>
+<td><code>#combinable &amp; #usable</code></td>
+</tr>
+<tr>
+<td><code>#onuse</code></td>
+<td>Tooltip has a Use: effect</td>
+</tr>
+<tr>
+<td><code>#new</code></td>
+<td>Blizzard “new” bag flag</td>
+</tr>
+<tr>
+<td><code>#equipped</code></td>
+<td>Currently equipped</td>
+</tr>
+<tr>
+<td><code>#sellable</code> / <code>#unsellable</code></td>
+<td>Vendor price or not</td>
+</tr>
+<tr>
+<td><code>#disenchantable</code> (<code>#de</code>)</td>
+<td>Can be disenchanted (no profession required)</td>
+</tr>
+<tr>
+<td><code>#recent</code></td>
+<td>Same idea as Bags <strong>Recent Items</strong> (Bags-specific)</td>
+</tr>
+<tr>
+<td><code>#shoppinglist</code> (<code>#shoplist</code>)</td>
+<td>On a Shopping List (Shopping List must be enabled)</td>
+</tr>
+<tr>
+<td><code>#shoppinglistneeded</code></td>
+<td>On a list and you still need more</td>
+</tr>
+<tr>
+<td><code>#hearthstone</code> <code>#keystone</code> <code>#tierset</code> <code>#geartoken</code> <code>#currency</code></td>
+<td>Specials</td>
+</tr>
+</tbody>
+</table>
+<h3>Crafting and professions</h3>
+<ul>
+<li><code>#craftingreagent</code> <code>#crafted</code> <code>#professionequipment</code> <code>#myprofs</code></li>
+<li>Profession reagent keywords: <code>#blacksmithing</code> <code>#tailoring</code> <code>#alchemy</code> … (Profession class)</li>
+<li>Recipe flavors: <code>#alchemyrecipe</code> <code>#blacksmithingrecipe</code> …</li>
+</ul>
+<hr>
+<h2>Property comparisons</h2>
+<p>Compare a property to a value:</p>
+<pre><code class="language-text">ilvl&gt;=600
+quality&gt;=4
+vendorprice&gt;100g
+haste&gt;=200
+name~sword
+ilvl:200-300
+</code></pre>
+<h3>Useful numeric properties</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Aliases</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ilvl</code></td>
+<td><code>itemlevel</code>, <code>level</code></td>
+<td>Item level</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td><code>itemid</code></td>
+<td>Item ID</td>
+</tr>
+<tr>
+<td><code>quality</code></td>
+<td></td>
+<td>0 Poor … 4 Epic …</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td><code>stacks</code></td>
+<td>Stack size in the slot</td>
+</tr>
+<tr>
+<td><code>vendorprice</code></td>
+<td><code>price</code>, <code>unitvalue</code></td>
+<td>Vendor price per unit</td>
+</tr>
+<tr>
+<td><code>totalvalue</code></td>
+<td></td>
+<td>Price × stack</td>
+</tr>
+<tr>
+<td><code>reqlevel</code></td>
+<td><code>minlevel</code></td>
+<td>Required level</td>
+</tr>
+<tr>
+<td><code>mylevel</code></td>
+<td></td>
+<td>Your level</td>
+</tr>
+<tr>
+<td><code>expansion</code></td>
+<td><code>expac</code></td>
+<td>Expansion ID</td>
+</tr>
+<tr>
+<td><code>sockets</code></td>
+<td></td>
+<td>Socket count</td>
+</tr>
+<tr>
+<td><code>haste</code> <code>crit</code> <code>mastery</code> …</td>
+<td></td>
+<td>Stat ratings</td>
+</tr>
+<tr>
+<td><code>craftedquality</code> / <code>reagentquality</code></td>
+<td></td>
+<td>Profession tier stars/diamonds</td>
+</tr>
+<tr>
+<td><code>durability</code> / <code>durabilitypct</code></td>
+<td></td>
+<td>Durability (needs bag slot)</td>
+</tr>
+</tbody>
+</table>
+<p>Money on <code>vendorprice</code> / <code>totalvalue</code>: <code>100g</code>, <code>2g50s</code>, <code>50s</code>, <code>1.5g</code>.</p>
+<p>You can compare two properties: <code>ilvl&gt;=reqlevel</code>, <code>reqlevel&lt;=mylevel</code>.</p>
+<h3>String properties</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Operators</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>=</code> <code>!=</code> <code>~</code> (contains) <code>~~</code> (Lua pattern)</td>
+<td>Case-insensitive</td>
+</tr>
+<tr>
+<td><code>tooltip</code></td>
+<td>same</td>
+<td>Searches tooltip text</td>
+</tr>
+<tr>
+<td><code>equiploc</code></td>
+<td>exact</td>
+<td>e.g. <code>INVTYPE_HEAD</code></td>
+</tr>
+</tbody>
+</table>
+<h3>Spec / class eligibility</h3>
+<p><code>forspec=269</code> / <code>forclass=9</code> test whether an item is <strong>loot-eligible</strong> for that spec or class (independent of who you are logged in as). <code>forclass</code> / <code>#myclass</code> also match non-equippable items with a Classes: tooltip line (e.g. Baleful tokens). Only <code>=</code> / <code>!=</code> — no ranges. Prefer <code>#myspec</code> / <code>#myclass</code> when you mean “for me right now.”</p>
+<hr>
+<h2>Item level shorthand</h2>
+<p>These bind to <strong>item level</strong>, not item ID:</p>
+<table>
+<thead>
+<tr>
+<th>Shorthand</th>
+<th>Same as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>623</code></td>
+<td><code>ilvl=623</code></td>
+</tr>
+<tr>
+<td><code>200-300</code></td>
+<td><code>ilvl:200-300</code></td>
+</tr>
+<tr>
+<td><code>&gt;600</code></td>
+<td><code>ilvl&gt;600</code></td>
+</tr>
+<tr>
+<td><code>&gt;=600</code></td>
+<td><code>ilvl&gt;=600</code></td>
+</tr>
+<tr>
+<td><code>&lt;200</code></td>
+<td><code>ilvl&lt;200</code></td>
+</tr>
+</tbody>
+</table>
+<p>Bare money like <code>&gt;100g</code> or <code>10s-50s</code> routes to <strong>vendor price</strong> instead.</p>
+<hr>
+<h2>Combining examples</h2>
+<pre><code class="language-text">#weapon &amp; #epic &amp; ilvl&gt;=620
+</code></pre>
+<pre><code class="language-text">#pet &amp; (#pethumanoid | #petbeast)
+</code></pre>
+<pre><code class="language-text">#armor &amp; #tww &amp; !#set &amp; #boe
+</code></pre>
+<pre><code class="language-text">(#potion | #food | #flask) &amp; count&gt;5
+</code></pre>
+<pre><code class="language-text">#gear &amp; #unknowntransmog &amp; !#cosmetic
+</code></pre>
+<pre><code class="language-text">#2hsword &amp; #epic &amp; ilvl&gt;=620
+</code></pre>
+<pre><code class="language-text">#haste &amp; #vers &amp; #gear
+</code></pre>
+<pre><code class="language-text">SAVED(Collected Toys) &amp; #epic
+</code></pre>
+<hr>
+<h2>Related</h2>
+<ul>
+<li><a href="../../features/bags/index.html">Bags</a> — UI overview</li>
+<li><a href="../../features/shopping-list/index.html">Shopping List</a> — <code>#shoppinglist</code> / <code>#shoppinglistneeded</code></li>
+<li>Hub <strong>Search Shortcuts</strong> and Bags category editor for saving rules</li>
+<li>In-game help: the search help icon (keyword / search-help dialog) on Bags and related search UIs</li>
+</ul>
+  </div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div class="foot-brand-row">
+        <img src="../../../media/brand/neutral-mini.png" alt="" width="28" height="28">
+        <div>
+          <p class="foot-brand">OneWoW</p>
+          <p class="muted">Suite d'addons World of Warcraft Retail. N'activez que ce que vous utilisez.</p>
+          <p class="muted footer-legal">Copyright 2026 Ignored Society LLC. All rights reserved. OneWoW is not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="../../about/index.html">A propos</a>
+        <a href="https://app.onewow.net" rel="noopener">Armurerie</a>
+        <a href="../../compare/index.html">Comparer</a>
+        <a href="../../support/index.html">Support</a>
+        <a href="../../download/index.html">Télécharger</a>
+        <a href="https://discord.gg/6vnabDVnDu" rel="noopener">Discord</a>
+        <a href="https://www.curseforge.com/wow/addons/onewow-core-notes-alt-tracker-qol" rel="noopener">CurseForge</a>
+        <a href="https://github.com/IgnoredSociety/OneWoW_Suite" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../js/site.js"></script>
+</body>
+</html>

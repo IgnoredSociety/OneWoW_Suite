@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OneWoW slash commands</title>
+  <meta name="description" content="Slash commands to open OneWoW, AltTracker, Catalog, Bags, Trackers, and the rest of the suite.">
+  <link rel="canonical" href="https://onewow.net/zh-tw/docs/slash-commands/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneWoW">
+  <meta property="og:title" content="OneWoW slash commands">
+  <meta property="og:description" content="Slash commands to open OneWoW, AltTracker, Catalog, Bags, Trackers, and the rest of the suite.">
+  <meta property="og:url" content="https://onewow.net/zh-tw/docs/slash-commands/">
+  <meta property="og:image" content="https://onewow.net/media/brand/onewow_icon.png">
+  <meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="es_MX">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OneWoW slash commands">
+  <meta name="twitter:description" content="Slash commands to open OneWoW, AltTracker, Catalog, Bags, Trackers, and the rest of the suite.">
+  <meta name="twitter:image" content="https://onewow.net/media/brand/onewow_icon.png">
+  <link rel="icon" href="../../../media/brand/neutral-mini.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/site.css">
+<link rel="alternate" hreflang="en" href="https://onewow.net/docs/slash-commands/">
+  <link rel="alternate" hreflang="ko" href="https://onewow.net/ko/docs/slash-commands/">
+  <link rel="alternate" hreflang="fr" href="https://onewow.net/fr/docs/slash-commands/">
+  <link rel="alternate" hreflang="de" href="https://onewow.net/de/docs/slash-commands/">
+  <link rel="alternate" hreflang="es" href="https://onewow.net/es/docs/slash-commands/">
+  <link rel="alternate" hreflang="es-MX" href="https://onewow.net/es-mx/docs/slash-commands/">
+  <link rel="alternate" hreflang="ru" href="https://onewow.net/ru/docs/slash-commands/">
+  <link rel="alternate" hreflang="zh-CN" href="https://onewow.net/zh-cn/docs/slash-commands/">
+  <link rel="alternate" hreflang="zh-TW" href="https://onewow.net/zh-tw/docs/slash-commands/">
+  <link rel="alternate" hreflang="pt-BR" href="https://onewow.net/pt/docs/slash-commands/">
+  <link rel="alternate" hreflang="it" href="https://onewow.net/it/docs/slash-commands/">
+  <link rel="alternate" hreflang="x-default" href="https://onewow.net/docs/slash-commands/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://onewow.net/#org","name":"OneWoW","legalName":"Ignored Society LLC","url":"https://onewow.net/","logo":"https://onewow.net/media/brand/onewow_icon.png","sameAs":["https://github.com/IgnoredSociety/OneWoW_Suite","https://www.curseforge.com/wow/addons/onewow-core-notes-alt-tracker-qol","https://discord.gg/6vnabDVnDu","https://app.onewow.net"]},{"@type":"SoftwareApplication","@id":"https://onewow.net/#app","name":"OneWoW","applicationCategory":"GameApplication","operatingSystem":"World of Warcraft Retail 12.1+","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://onewow.net/","downloadUrl":"https://github.com/IgnoredSociety/OneWoW_Suite/releases/download/current-release/OneWoW-Suite-Current.zip","softwareVersion":"R7.2612.2922","description":"Modular WoW Retail addons in one hub: alt tracker, catalog, quests, bags, and QoL. Public source. Enable only what you use.","author":{"@id":"https://onewow.net/#org"},"codeRepository":"https://github.com/IgnoredSociety/OneWoW_Suite"},{"@type":"WebPage","url":"https://onewow.net/zh-tw/docs/slash-commands/","name":"OneWoW slash commands","description":"Slash commands to open OneWoW, AltTracker, Catalog, Bags, Trackers, and the rest of the suite.","isPartOf":{"@type":"WebSite","name":"OneWoW","url":"https://onewow.net/"}}]}</script>
+</head>
+<body data-locale="../../" data-root="../../../" data-live-loading="正在從 GitHub 讀取最新說明..." data-live-error="無法連線 GitHub。正在顯示上次產生的說明。">
+  <a class="skip" href="#main">跳到本文</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../../index.html">
+        <img class="brand-logo" src="../../../media/brand/neutral-mini.png" alt="" width="36" height="36">
+        <span class="brand-name">OneWoW</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../../index.html">首頁</a>
+        <a href="../../features/index.html">功能</a>
+        <a class="nav-ext" href="https://app.onewow.net" rel="noopener">英雄榜</a>
+        <a href="../../docs/install/index.html" class="is-on">文件</a>
+        <a href="../../changelog/index.html">更新紀錄</a>
+        <a href="../../download/index.html">下載</a>
+        <a href="../../support/index.html">支援</a>
+      </nav>
+      <details class="lang"><summary>繁體中文</summary><div class="lang-menu"><a href="../../../docs/slash-commands/index.html">English</a><a href="../../../ko/docs/slash-commands/index.html">한국어</a><a href="../../../fr/docs/slash-commands/index.html">Français</a><a href="../../../de/docs/slash-commands/index.html">Deutsch</a><a href="../../../es/docs/slash-commands/index.html">Español</a><a href="../../../es-mx/docs/slash-commands/index.html">Español (América)</a><a href="../../../ru/docs/slash-commands/index.html">Русский</a><a href="../../../zh-cn/docs/slash-commands/index.html">简体中文</a><a href="../../../zh-tw/docs/slash-commands/index.html" class="is-on">繁體中文</a><a href="../../../pt/docs/slash-commands/index.html">Português</a><a href="../../../it/docs/slash-commands/index.html">Italiano</a></div></details>
+    </div>
+  </header>
+  <main id="main">
+<article class="page wrap">
+  <header class="page-head">
+    <p class="eyebrow">入門</p>
+    <h1>斜線指令</h1>
+    
+  </header>
+
+  <div class="prose">
+<p>OneWoW 套件面向玩家的聊天指令。只有該插件 <strong>已安裝且已啟用</strong> 時指令才有效（見 <a href="../../docs/getting-started/index.html">管理功能</a>）。</p>
+<p>首頁的 <strong>插件卡片</strong> 會顯示各功能的主 <code>/1w…</code> 指令。首頁的 <strong>指令選項</strong> 列出 Direct Deposit 和 Shopping List 的子指令。</p>
+<p>偵錯和僅開發者使用的指令不寫在這裡。</p>
+<h2>中樞（OneWoW）</h2>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/1w</code></td>
+<td>開關 OneWoW 中樞</td>
+</tr>
+</tbody>
+</table>
+<p>隨時可從 <strong>設定 → 管理功能</strong>（首頁分頁上的連結）重新開啟功能選擇器。</p>
+<h2>功能模組</h2>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>指令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../features/bags/index.html">Bags</a></td>
+<td><code>/1wbags</code></td>
+<td>開關 Bags 介面</td>
+</tr>
+<tr>
+<td><a href="../../features/notes/index.html">Notes</a></td>
+<td><code>/1wn</code></td>
+<td>在中樞中開啟 Notes</td>
+</tr>
+<tr>
+<td><a href="../../features/alttracker/index.html">AltTracker</a></td>
+<td><code>/1wat</code></td>
+<td>在中樞中開啟 AltTracker</td>
+</tr>
+<tr>
+<td><a href="../../features/alttracker/index.html">AltTracker</a></td>
+<td><code>/1wat status</code></td>
+<td>顯示目前賽季，以及進度正在追蹤的清單</td>
+</tr>
+<tr>
+<td><a href="../../features/catalog/index.html">Catalog</a></td>
+<td><code>/1wcat</code></td>
+<td>在中樞中開啟 Catalog</td>
+</tr>
+<tr>
+<td><a href="../../features/trackers/index.html">Trackers</a></td>
+<td><code>/1wt</code></td>
+<td>在中樞中開啟 Trackers</td>
+</tr>
+<tr>
+<td><a href="../../features/qol/index.html">QoL</a></td>
+<td><code>/1wqol</code></td>
+<td>在中樞中開啟 QoL</td>
+</tr>
+<tr>
+<td><a href="../../features/shopping-list/index.html">Shopping List</a></td>
+<td><code>/1wsl</code></td>
+<td>開關購物清單視窗</td>
+</tr>
+<tr>
+<td><a href="../../features/mail/index.html">Mail</a></td>
+<td><code>/1wmail</code></td>
+<td>開關 Mail 介面</td>
+</tr>
+<tr>
+<td><a href="../../features/direct-deposit/index.html">Direct Deposit</a></td>
+<td><code>/1wdd</code></td>
+<td>開關 Direct Deposit 視窗</td>
+</tr>
+<tr>
+<td>Direct Deposit</td>
+<td><code>/1wdd deposit</code></td>
+<td>開始一次手動存入</td>
+</tr>
+<tr>
+<td>Direct Deposit</td>
+<td><code>/1wdd pause</code> 或 <code>stop</code></td>
+<td>停止進行中的存入</td>
+</tr>
+</tbody>
+</table>
+<h2>實用工具</h2>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>指令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../features/devtool/index.html">DevTools</a></td>
+<td><code>/1wdt</code></td>
+<td>開關 DevTools 視窗</td>
+</tr>
+<tr>
+<td><a href="../../features/devtool/index.html">DevTools</a></td>
+<td><code>/1wdt devmode</code></td>
+<td>開關浮動錯誤清單</td>
+</tr>
+</tbody>
+</table>
+<h3>Shopping List 額外參數</h3>
+<table>
+<thead>
+<tr>
+<th>參數</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>（無）</em></td>
+<td>開關視窗</td>
+</tr>
+<tr>
+<td><code>show</code> / <code>hide</code></td>
+<td>顯示或隱藏</td>
+</tr>
+<tr>
+<td><code>help</code></td>
+<td>列印說明</td>
+</tr>
+<tr>
+<td><code>add &lt;itemID&gt;</code></td>
+<td>把該物品加入目前清單（數量 1）</td>
+</tr>
+</tbody>
+</table>
+<h2>QoL 模組快捷指令</h2>
+<p>這些需要已載入 <strong>QoL</strong>。有些只有在該模組啟用時才存在。</p>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>模組</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/bagbar</code> <code>/owbb</code></td>
+<td>背包列</td>
+<td>開關背包列模組</td>
+</tr>
+<tr>
+<td><code>/copytext</code> <code>/ct</code></td>
+<td>複製文字</td>
+<td>把游標下的介面文字抓進複製對話框（僅在複製文字啟用時）</td>
+</tr>
+</tbody>
+</table>
+<h2>相關</h2>
+<ul>
+<li><a href="../../docs/getting-started/index.html">入門</a></li>
+<li><a href="../../docs/install/index.html">安裝</a></li>
+<li><a href="../../changelog/index.html">發行說明</a></li>
+<li><a href="../../docs/search-syntax/index.html">Bags 搜尋語法</a> — Bags 搜尋（以及相關套件搜尋介面）用的運算式，不是斜線指令</li>
+</ul>
+  </div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div class="foot-brand-row">
+        <img src="../../../media/brand/neutral-mini.png" alt="" width="28" height="28">
+        <div>
+          <p class="foot-brand">OneWoW</p>
+          <p class="muted">魔獸世界正式服插件套件。只開啟你使用的部分。</p>
+          <p class="muted footer-legal">Copyright 2026 Ignored Society LLC. All rights reserved. OneWoW is not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="../../about/index.html">關於</a>
+        <a href="https://app.onewow.net" rel="noopener">英雄榜</a>
+        <a href="../../compare/index.html">比較</a>
+        <a href="../../support/index.html">支援</a>
+        <a href="../../download/index.html">下載</a>
+        <a href="https://discord.gg/6vnabDVnDu" rel="noopener">Discord</a>
+        <a href="https://www.curseforge.com/wow/addons/onewow-core-notes-alt-tracker-qol" rel="noopener">CurseForge</a>
+        <a href="https://github.com/IgnoredSociety/OneWoW_Suite" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../js/site.js"></script>
+</body>
+</html>

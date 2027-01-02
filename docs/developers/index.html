@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OneWoW developers</title>
+  <meta name="description" content="Contributor docs for the OneWoW World of Warcraft addon suite.">
+  <link rel="canonical" href="https://onewow.net/docs/developers/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OneWoW">
+  <meta property="og:title" content="OneWoW developers">
+  <meta property="og:description" content="Contributor docs for the OneWoW World of Warcraft addon suite.">
+  <meta property="og:url" content="https://onewow.net/docs/developers/">
+  <meta property="og:image" content="https://onewow.net/media/brand/onewow_icon.png">
+  <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="es_MX">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OneWoW developers">
+  <meta name="twitter:description" content="Contributor docs for the OneWoW World of Warcraft addon suite.">
+  <meta name="twitter:image" content="https://onewow.net/media/brand/onewow_icon.png">
+  <link rel="icon" href="../../media/brand/neutral-mini.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/site.css">
+<link rel="alternate" hreflang="en" href="https://onewow.net/docs/developers/">
+  <link rel="alternate" hreflang="ko" href="https://onewow.net/ko/docs/developers/">
+  <link rel="alternate" hreflang="fr" href="https://onewow.net/fr/docs/developers/">
+  <link rel="alternate" hreflang="de" href="https://onewow.net/de/docs/developers/">
+  <link rel="alternate" hreflang="es" href="https://onewow.net/es/docs/developers/">
+  <link rel="alternate" hreflang="es-MX" href="https://onewow.net/es-mx/docs/developers/">
+  <link rel="alternate" hreflang="ru" href="https://onewow.net/ru/docs/developers/">
+  <link rel="alternate" hreflang="zh-CN" href="https://onewow.net/zh-cn/docs/developers/">
+  <link rel="alternate" hreflang="zh-TW" href="https://onewow.net/zh-tw/docs/developers/">
+  <link rel="alternate" hreflang="pt-BR" href="https://onewow.net/pt/docs/developers/">
+  <link rel="alternate" hreflang="it" href="https://onewow.net/it/docs/developers/">
+  <link rel="alternate" hreflang="x-default" href="https://onewow.net/docs/developers/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://onewow.net/#org","name":"OneWoW","legalName":"Ignored Society LLC","url":"https://onewow.net/","logo":"https://onewow.net/media/brand/onewow_icon.png","sameAs":["https://github.com/IgnoredSociety/OneWoW_Suite","https://www.curseforge.com/wow/addons/onewow-core-notes-alt-tracker-qol","https://discord.gg/6vnabDVnDu","https://app.onewow.net"]},{"@type":"SoftwareApplication","@id":"https://onewow.net/#app","name":"OneWoW","applicationCategory":"GameApplication","operatingSystem":"World of Warcraft Retail 12.1+","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://onewow.net/","downloadUrl":"https://github.com/IgnoredSociety/OneWoW_Suite/releases/download/current-release/OneWoW-Suite-Current.zip","softwareVersion":"R7.2612.2922","description":"Modular WoW Retail addons in one hub: alt tracker, catalog, quests, bags, and QoL. Public source. Enable only what you use.","author":{"@id":"https://onewow.net/#org"},"codeRepository":"https://github.com/IgnoredSociety/OneWoW_Suite"},{"@type":"WebPage","url":"https://onewow.net/docs/developers/","name":"OneWoW developers","description":"Contributor docs for the OneWoW World of Warcraft addon suite.","isPartOf":{"@type":"WebSite","name":"OneWoW","url":"https://onewow.net/"}}]}</script>
+</head>
+<body data-locale="../../" data-root="../../" data-live-loading="Loading the latest notes from GitHub..." data-live-error="Could not reach GitHub. Showing the last built notes.">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="../../index.html">
+        <img class="brand-logo" src="../../media/brand/neutral-mini.png" alt="" width="36" height="36">
+        <span class="brand-name">OneWoW</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../../index.html">Home</a>
+        <a href="../../features/index.html">Features</a>
+        <a class="nav-ext" href="https://app.onewow.net" rel="noopener">Armory</a>
+        <a href="../../docs/install/index.html" class="is-on">Docs</a>
+        <a href="../../changelog/index.html">Changelog</a>
+        <a href="../../download/index.html">Download</a>
+        <a href="../../support/index.html">Support</a>
+      </nav>
+      <details class="lang"><summary>English</summary><div class="lang-menu"><a href="../../docs/developers/index.html" class="is-on">English</a><a href="../../ko/docs/developers/index.html">한국어</a><a href="../../fr/docs/developers/index.html">Français</a><a href="../../de/docs/developers/index.html">Deutsch</a><a href="../../es/docs/developers/index.html">Español</a><a href="../../es-mx/docs/developers/index.html">Español (América)</a><a href="../../ru/docs/developers/index.html">Русский</a><a href="../../zh-cn/docs/developers/index.html">简体中文</a><a href="../../zh-tw/docs/developers/index.html">繁體中文</a><a href="../../pt/docs/developers/index.html">Português</a><a href="../../it/docs/developers/index.html">Italiano</a></div></details>
+    </div>
+  </header>
+  <main id="main">
+<article class="page wrap">
+  <header class="page-head">
+    <p class="eyebrow">Docs</p>
+    <h1>Developers</h1>
+    
+  </header>
+
+  <div class="prose">
+<p>This wiki is for <strong>players</strong>. Do not treat this page as a second Docs tree.</p>
+<h2>How the suite is shaped</h2>
+<ul>
+<li><strong><code>OneWoW</code></strong> is always loaded: hub UI, shared <code>OneWoW_GUI</code> toolkit, themes, locales, Manage Features, and shared services (search/predicate engine, collectibles, overlays, and more).</li>
+<li><strong>Feature modules</strong> (<code>OneWoW_Bags</code>, <code>OneWoW_QoL</code>, <code>OneWoW_Mail</code>, …) are separate Load-on-Demand addons. Disabling one in Manage Features <strong>unloads</strong> it.</li>
+<li><strong>Data stores</strong> (<code>OneWoW_CatDB_*</code>, <code>OneWoW_AltTracker_*</code>) feed parent features (and some consumers like Shopping List / Mail) without their own player hub. Catalog databases are per-expansion CatDB addons, Other, and Tradeskills. Turning Catalog off stops those Catalog packs from loading.</li>
+<li>Cross-unit reads go through published <code>_API</code> surfaces and core services — not by reaching into another unit’s SavedVariables.</li>
+</ul>
+<h2>Start here</h2>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QoL module list</td>
+<td><a href="https://github.com/IgnoredSociety/OneWoW_Suite/blob/main/site/docs/MODULES.md">MODULES.md</a></td>
+</tr>
+<tr>
+<td>Search syntax players type</td>
+<td><a href="../../docs/search-syntax/index.html">Bags Search Syntax</a></td>
+</tr>
+<tr>
+<td>Slash command inventory</td>
+<td><a href="../../docs/slash-commands/index.html">Slash commands</a></td>
+</tr>
+<tr>
+<td>In-game inspector (opt-in)</td>
+<td>Player page: <a href="../../features/devtool/index.html">DevTools</a> · <a href="https://github.com/IgnoredSociety/OneWoW_Suite/blob/main/OneWoW_Utility_DevTool/README.md">OneWoW_Utility_DevTool/README.md</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Conventions</h2>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Audience</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub Wiki (this site)</td>
+<td>Players</td>
+</tr>
+<tr>
+<td>Addon <code>README.md</code></td>
+<td>Players</td>
+</tr>
+<tr>
+<td><a href="https://github.com/IgnoredSociety/OneWoW_Suite/blob/main/site/docs/MODULES.md">MODULES.md</a></td>
+<td>Players</td>
+</tr>
+</tbody>
+</table>
+<h2>Related</h2>
+<ul>
+<li><a href="../../index.html">Home</a> — player wiki entry</li>
+<li><a href="../../docs/faq/index.html">FAQ</a></li>
+</ul><p><a href="../../docs/third-party/index.html">Third-party notices</a> · <a href="../../docs/module-credits/index.html">Module credits</a></p>
+  </div>
+</article>
+
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div class="foot-brand-row">
+        <img src="../../media/brand/neutral-mini.png" alt="" width="28" height="28">
+        <div>
+          <p class="foot-brand">OneWoW</p>
+          <p class="muted">Retail World of Warcraft addon suite. Enable only what you use.</p>
+          <p class="muted footer-legal">Copyright 2026 Ignored Society LLC. All rights reserved. OneWoW is not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
+        </div>
+      </div>
+      <div class="foot-links">
+        <a href="../../about/index.html">About</a>
+        <a href="https://app.onewow.net" rel="noopener">Armory</a>
+        <a href="../../compare/index.html">Compare</a>
+        <a href="../../support/index.html">Support</a>
+        <a href="../../download/index.html">Download</a>
+        <a href="https://discord.gg/6vnabDVnDu" rel="noopener">Discord</a>
+        <a href="https://www.curseforge.com/wow/addons/onewow-core-notes-alt-tracker-qol" rel="noopener">CurseForge</a>
+        <a href="https://github.com/IgnoredSociety/OneWoW_Suite" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../js/site.js"></script>
+</body>
+</html>
