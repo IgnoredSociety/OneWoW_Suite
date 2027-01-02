@@ -987,6 +987,8 @@ OneWoW.Locale:Register("OneWoW", "frFR", {
     ["WHATS_NEW_R7_TRACKERS_BODY"] = "Trackers a été réécrit et optimisé. Il fonctionne avec Core seulement, sur Retail et Forever.",
     ["WHATS_NEW_R7_TRFEAT_TITLE"] = "Filtres et épingles",
     ["WHATS_NEW_R7_TRFEAT_BODY"] = "Un suivi peut masquer des sections selon la faction, le métier ou le calendrier. Épinglez, modifiez ou marquez comme favori depuis la ligne.",
+    ["WHATS_NEW_H_TRTITLE_TITLE"] = "Titres et types d'etape",
+    ["WHATS_NEW_H_TRTITLE_BODY"] = "Si vous laissez le titre d'une etape vide, Trackers le remplit d'apres le type et les ID saisis. La liste des types est plus lisible, et un nom de quete ouvre cette quete dans le catalogue.",
     ["WHATS_NEW_R7_NOTES_BODY"] = "Notes a été réécrit et optimisé. Il fonctionne avec Core seulement, sur Retail et Forever.",
     ["WHATS_NEW_R7_NOTESFEAT_TITLE"] = "Épingles et notes",
     ["WHATS_NEW_R7_NOTESFEAT_BODY"] = "Recherchez les OneWay Pins, ancrez la liste d'épingles à une note de zone, et modifiez une note épinglée depuis l'épingle.",
@@ -1289,6 +1291,9 @@ OneWoW.Locale:Register("OneWoW", "frFR", {
     ["WHATS_NEW_C_TR_008"] = "Modifier sur un suivi comprend maintenant Faction, métier et événement du calendrier. Ceux-ci masquent les sections sans correspondance sur le suivi épinglé. Une section réglée sur Alliance ou Horde le montre sur son en-tête.",
     ["WHATS_NEW_C_TR_009"] = "Si rien sur un suivi épinglé ne s'applique à ce personnage, l'épingle le dit au lieu de rester vide.",
     ["WHATS_NEW_C_TR_010"] = "Creer une liste personnalisee ne demande plus d'icone. Definissez l'icone plus tard depuis Modifier la liste.",
+    ["WHATS_NEW_C_TR_011"] = "Un titre d'etape vide est rempli d'apres le type et les ID saisis, par exemple Collect x10 et le nom de l'objet.",
+    ["WHATS_NEW_C_TR_012"] = "La liste des types d'etape est plus lisible. Chaque type a sa propre ligne, et l'aide s'affiche quand vous le choisissez.",
+    ["WHATS_NEW_C_TR_013"] = "Cliquez le nom d'une quete sur une etape pour ouvrir cette quete dans le catalogue.",
 
     ["WHATS_NEW_C_NOTES_001"] = "Notes a été réécrit et optimisé. Il fonctionne avec Core seulement, sur Retail et Forever.",
     ["WHATS_NEW_C_NOTES_002"] = "Notes, Joueurs, PNJ, Zones, OneWay Pins, Objets et Objets de collection ne font plus défiler toute la page. La liste défile encore quand elle a plus d'entrées qu'il n'en tient.",

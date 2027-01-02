@@ -987,6 +987,8 @@ OneWoW.Locale:Register("OneWoW", "zhTW", {
     ["WHATS_NEW_R7_TRACKERS_BODY"] = "Trackers 已重寫並優化。只需 Core 即可執行，適用於 Retail 與 Forever。",
     ["WHATS_NEW_R7_TRFEAT_TITLE"] = "篩選與釘選",
     ["WHATS_NEW_R7_TRFEAT_BODY"] = "追蹤器可依陣營、專業技能或行事曆隱藏區塊。可從該列釘選、編輯或加入最愛。",
+    ["WHATS_NEW_H_TRTITLE_TITLE"] = "步驟標題和類型",
+    ["WHATS_NEW_H_TRTITLE_BODY"] = "步驟標題留空時，Trackers會根據類型和你輸入的ID填寫。步驟類型清單更容易瀏覽，點擊步驟上的任務名稱會在目錄中打開該任務。",
     ["WHATS_NEW_R7_NOTES_BODY"] = "Notes 已重寫並優化。只需 Core 即可執行，適用於 Retail 與 Forever。",
     ["WHATS_NEW_R7_NOTESFEAT_TITLE"] = "圖釘與筆記",
     ["WHATS_NEW_R7_NOTESFEAT_BODY"] = "搜尋 OneWay Pins，把圖釘清單停靠到區域筆記，並從圖釘編輯已釘選的筆記。",
@@ -1289,6 +1291,9 @@ OneWoW.Locale:Register("OneWoW", "zhTW", {
     ["WHATS_NEW_C_TR_008"] = "追蹤器上的編輯現在包含陣營、專業技能與行事曆活動。這些會在釘選的追蹤器上隱藏不相符的區塊。設為聯盟或部落的區塊會在標題上顯示。",
     ["WHATS_NEW_C_TR_009"] = "若釘選追蹤器上沒有適用於此角色的內容，圖釘會說明，而不再保持空白。",
     ["WHATS_NEW_C_TR_010"] = "建立自訂清單不再要求選擇圖示。之後可在編輯清單中設定清單圖示。",
+    ["WHATS_NEW_C_TR_011"] = "步驟標題留空時，會根據類型和你輸入的ID填寫，例如Collect x10和物品名稱。",
+    ["WHATS_NEW_C_TR_012"] = "步驟類型清單更容易瀏覽。每種類型單獨一行，選取後顯示說明文字。",
+    ["WHATS_NEW_C_TR_013"] = "點擊步驟上的任務名稱，即可在目錄中打開該任務。",
 
     ["WHATS_NEW_C_NOTES_001"] = "Notes 已重寫並優化。只需 Core 即可執行，適用於 Retail 與 Forever。",
     ["WHATS_NEW_C_NOTES_002"] = "Notes、玩家、NPC、區域、OneWay Pins、物品與收藏品不再捲動整個頁面。清單項目超過可顯示數量時仍會捲動。",

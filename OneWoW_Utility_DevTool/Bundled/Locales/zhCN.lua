@@ -987,6 +987,8 @@ OneWoW.Locale:Register("OneWoW", "zhCN", {
     ["WHATS_NEW_R7_TRACKERS_BODY"] = "Trackers 已重写并优化。它只需 Core 即可运行，适用于 Retail 和 Forever。",
     ["WHATS_NEW_R7_TRFEAT_TITLE"] = "筛选与固定",
     ["WHATS_NEW_R7_TRFEAT_BODY"] = "追踪器可按阵营、专业或日历隐藏分区。可从该行固定、编辑或收藏。",
+    ["WHATS_NEW_H_TRTITLE_TITLE"] = "步骤标题和类型",
+    ["WHATS_NEW_H_TRTITLE_BODY"] = "步骤标题留空时，Trackers会根据类型和你输入的ID填写。步骤类型列表更容易浏览，点击步骤上的任务名称会在目录中打开该任务。",
     ["WHATS_NEW_R7_NOTES_BODY"] = "Notes 已重写并优化。它只需 Core 即可运行，适用于 Retail 和 Forever。",
     ["WHATS_NEW_R7_NOTESFEAT_TITLE"] = "图钉与笔记",
     ["WHATS_NEW_R7_NOTESFEAT_BODY"] = "搜索 OneWay Pins，把图钉列表停靠到区域笔记，并从图钉编辑已固定的笔记。",
@@ -1289,6 +1291,9 @@ OneWoW.Locale:Register("OneWoW", "zhCN", {
     ["WHATS_NEW_C_TR_008"] = "追踪器上的编辑现在包含阵营、专业和日历活动。这些会在已固定的追踪器上隐藏不匹配的分区。设为联盟或部落的分区会在标题上显示。",
     ["WHATS_NEW_C_TR_009"] = "如果已固定追踪器上没有任何内容适用于此角色，图钉会说明这一点，而不是保持空白。",
     ["WHATS_NEW_C_TR_010"] = "创建自定义列表不再要求选择图标。之后可在编辑列表中设置列表图标。",
+    ["WHATS_NEW_C_TR_011"] = "步骤标题留空时，会根据类型和你输入的ID填写，例如Collect x10和物品名称。",
+    ["WHATS_NEW_C_TR_012"] = "步骤类型列表更容易浏览。每种类型单独一行，选中后显示帮助文字。",
+    ["WHATS_NEW_C_TR_013"] = "点击步骤上的任务名称，即可在目录中打开该任务。",
 
     ["WHATS_NEW_C_NOTES_001"] = "Notes 已重写并优化。它只需 Core 即可运行，适用于 Retail 和 Forever。",
     ["WHATS_NEW_C_NOTES_002"] = "Notes、玩家、NPC、区域、OneWay Pins、物品和收藏品不再滚动整个页面。列表在条目超出可显示数量时仍会滚动。",

@@ -384,7 +384,9 @@ function TP:Create(listID)
                 tinsert(activeSteps, stepRow)
 
                 PaintStatus(stepRow, isComplete, currentList.completionIconDesign, step)
-                stepRow._label:SetText(ns.TrackerPresets:DisplayText(step.label) or L["TRACKER_STEP_FALLBACK"])
+                local stepPlain = ns.TrackerPresets:DisplayText(step.label) or L["TRACKER_STEP_FALLBACK"]
+                stepRow._label:SetText(ns.TrackerStepTitle.FormatLabel(step, stepPlain))
+                ns.TrackerStepTitle.BindLabel(stepRow._label, step)
 
                 if step.optional then
                     stepRow._label:SetTextColor(OneWoW_GUI:GetThemeColor("TEXT_MUTED"))

@@ -9,7 +9,7 @@
 ### Tracker Lists
 - Create lists by type: guide, daily, weekly, todo, repeating, or farm value. Repeating lists clear after a custom hour interval.
 - Organize with topic-folder categories, favorites, and filters (including hide completed)
-- Author sections and steps; import, export, and share lists. **Edit** on a tracker, section, or step sets Faction, profession, and calendar event. Those hide unmatched sections and steps on the pinned window; the Trackers tab still shows every section and step so you can edit them.
+- Author sections and steps; import, export, and share lists. Leave a step title blank and Trackers fills one from the type and IDs you entered. Click a quest name on a step to open that quest in Catalog. **Edit** on a tracker, section, or step sets Faction, profession, and calendar event. Those hide unmatched sections and steps on the pinned window; the Trackers tab still shows every section and step so you can edit them.
 - Bundled presets and example lists to get started quickly
 
 ### Auto-Tracking

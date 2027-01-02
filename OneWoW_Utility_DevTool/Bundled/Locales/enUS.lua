@@ -987,6 +987,8 @@ OneWoW.Locale:Register("OneWoW", "enUS", {
     ["WHATS_NEW_R7_TRACKERS_BODY"] = "Trackers was rewritten and optimized. It runs with Core only, on Retail and Forever.",
     ["WHATS_NEW_R7_TRFEAT_TITLE"] = "Filters and pins",
     ["WHATS_NEW_R7_TRFEAT_BODY"] = "A tracker can hide sections by faction, profession, or calendar. Pin, edit, or favorite from the row.",
+    ["WHATS_NEW_H_TRTITLE_TITLE"] = "Step titles and types",
+    ["WHATS_NEW_H_TRTITLE_BODY"] = "Leave a step title blank and Trackers fills one from the type and IDs you entered. The step type list is easier to scan, and a quest name on a step opens that quest in Catalog.",
     ["WHATS_NEW_R7_NOTES_BODY"] = "Notes was rewritten and optimized. It runs with Core only, on Retail and Forever.",
     ["WHATS_NEW_R7_NOTESFEAT_TITLE"] = "Pins and notes",
     ["WHATS_NEW_R7_NOTESFEAT_BODY"] = "Search OneWay Pins, dock the pin list to a zone note, and edit a pinned note from the pin.",
@@ -1289,6 +1291,9 @@ OneWoW.Locale:Register("OneWoW", "enUS", {
     ["WHATS_NEW_C_TR_008"] = "Edit on a tracker now includes Faction, profession, and calendar event. Those hide unmatched sections on the pinned tracker. A section set to Alliance or Horde shows that on its header.",
     ["WHATS_NEW_C_TR_009"] = "If nothing on a pinned tracker applies to this character, the pin says so instead of staying blank.",
     ["WHATS_NEW_C_TR_010"] = "Create Custom List no longer asks for an icon. Set the list icon later from Edit List.",
+    ["WHATS_NEW_C_TR_011"] = "Leaving a step title blank fills in a title from the type and the IDs you entered, such as Collect x10 and the item name.",
+    ["WHATS_NEW_C_TR_012"] = "The list of step types is easier to scan. Each type is its own row, and the help text shows when you pick that type.",
+    ["WHATS_NEW_C_TR_013"] = "Click a quest name on a step to open that quest in Catalog.",
 
     ["WHATS_NEW_C_NOTES_001"] = "Notes was rewritten and optimized. It runs with Core only, on Retail and Forever.",
     ["WHATS_NEW_C_NOTES_002"] = "Notes, Players, NPCs, Zones, OneWay Pins, Items, and Collectibles no longer scroll the whole page. The list still scrolls when it has more entries than fit.",

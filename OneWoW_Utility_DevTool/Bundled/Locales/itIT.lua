@@ -987,6 +987,8 @@ OneWoW.Locale:Register("OneWoW", "itIT", {
     ["WHATS_NEW_R7_TRACKERS_BODY"] = "Trackers è stato riscritto e ottimizzato. Funziona solo con Core, su Retail e Forever.",
     ["WHATS_NEW_R7_TRFEAT_TITLE"] = "Filtri e pin",
     ["WHATS_NEW_R7_TRFEAT_BODY"] = "Un tracker può nascondere sezioni per fazione, professione o calendario. Fissa, modifica o aggiungi ai preferiti dalla riga.",
+    ["WHATS_NEW_H_TRTITLE_TITLE"] = "Titoli e tipi di passo",
+    ["WHATS_NEW_H_TRTITLE_BODY"] = "Se lasci vuoto il titolo di un passo, Trackers lo riempie dal tipo e dagli ID inseriti. L'elenco dei tipi e piu facile da leggere, e il nome di una missione apre quella missione nel catalogo.",
     ["WHATS_NEW_R7_NOTES_BODY"] = "Notes è stato riscritto e ottimizzato. Funziona solo con Core, su Retail e Forever.",
     ["WHATS_NEW_R7_NOTESFEAT_TITLE"] = "Pin e note",
     ["WHATS_NEW_R7_NOTESFEAT_BODY"] = "Cerca in OneWay Pins, aggancia l'elenco pin a una nota di zona e modifica una nota fissata dal pin.",
@@ -1289,6 +1291,9 @@ OneWoW.Locale:Register("OneWoW", "itIT", {
     ["WHATS_NEW_C_TR_008"] = "Modifica su un tracker ora include Fazione, professione ed evento di calendario. Quelli nascondono le sezioni non corrispondenti sul tracker fissato. Una sezione impostata su Alleanza o Orda lo mostra sull'intestazione.",
     ["WHATS_NEW_C_TR_009"] = "Se nulla su un tracker fissato vale per questo personaggio, il pin lo dice invece di restare vuoto.",
     ["WHATS_NEW_C_TR_010"] = "Crea lista personalizzata non chiede piu un'icona. Imposta l'icona dopo da Modifica lista.",
+    ["WHATS_NEW_C_TR_011"] = "Un titolo di passo vuoto viene riempito dal tipo e dagli ID inseriti, ad esempio Collect x10 e il nome dell'oggetto.",
+    ["WHATS_NEW_C_TR_012"] = "L'elenco dei tipi di passo e piu facile da leggere. Ogni tipo e una riga a se, e il testo di aiuto compare quando lo scegli.",
+    ["WHATS_NEW_C_TR_013"] = "Fai clic sul nome di una missione in un passo per aprirla nel catalogo.",
 
     ["WHATS_NEW_C_NOTES_001"] = "Notes è stato riscritto e ottimizzato. Funziona solo con Core, su Retail e Forever.",
     ["WHATS_NEW_C_NOTES_002"] = "Notes, Giocatori, PNG, Zone, OneWay Pins, Oggetti e Collezionabili non scorrono più l'intera pagina. L'elenco scorre ancora quando ha più voci di quante ne entrino.",

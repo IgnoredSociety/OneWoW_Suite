@@ -987,6 +987,8 @@ OneWoW.Locale:Register("OneWoW", "ptBR", {
     ["WHATS_NEW_R7_TRACKERS_BODY"] = "O Trackers foi reescrito e otimizado. Ele roda só com o Core, no Retail e no Forever.",
     ["WHATS_NEW_R7_TRFEAT_TITLE"] = "Filtros e pins",
     ["WHATS_NEW_R7_TRFEAT_BODY"] = "Um rastreador pode ocultar seções por facção, profissão ou calendário. Fixe, edite ou favorite a partir da linha.",
+    ["WHATS_NEW_H_TRTITLE_TITLE"] = "Titulos e tipos de passo",
+    ["WHATS_NEW_H_TRTITLE_BODY"] = "Se voce deixar o titulo de um passo em branco, o Trackers preenche com o tipo e os IDs digitados. A lista de tipos fica mais facil de ler, e o nome de uma missao abre essa missao no catalogo.",
     ["WHATS_NEW_R7_NOTES_BODY"] = "O Notes foi reescrito e otimizado. Ele roda só com o Core, no Retail e no Forever.",
     ["WHATS_NEW_R7_NOTESFEAT_TITLE"] = "Pins e notas",
     ["WHATS_NEW_R7_NOTESFEAT_BODY"] = "Busque OneWay Pins, encaixe a lista de pins numa nota de zona e edite uma nota fixada a partir do pin.",
@@ -1289,6 +1291,9 @@ OneWoW.Locale:Register("OneWoW", "ptBR", {
     ["WHATS_NEW_C_TR_008"] = "Editar num rastreador agora inclui Facção, profissão e evento do calendário. Esses filtros ocultam seções sem correspondência no rastreador fixado. Uma seção definida como Aliança ou Horda mostra isso no cabeçalho.",
     ["WHATS_NEW_C_TR_009"] = "Se nada num rastreador fixado se aplica a este personagem, o pin diz isso em vez de ficar em branco.",
     ["WHATS_NEW_C_TR_010"] = "Criar lista personalizada nao pede mais um icone. Defina o icone depois em Editar lista.",
+    ["WHATS_NEW_C_TR_011"] = "Um titulo de passo em branco e preenchido com o tipo e os IDs digitados, como Collect x10 e o nome do item.",
+    ["WHATS_NEW_C_TR_012"] = "A lista de tipos de passo fica mais facil de ler. Cada tipo e sua propria linha, e a ajuda aparece quando voce escolhe o tipo.",
+    ["WHATS_NEW_C_TR_013"] = "Clique no nome de uma missao em um passo para abrir essa missao no catalogo.",
 
     ["WHATS_NEW_C_NOTES_001"] = "O Notes foi reescrito e otimizado. Ele roda só com o Core, no Retail e no Forever.",
     ["WHATS_NEW_C_NOTES_002"] = "Notes, Jogadores, PNJs, Zonas, OneWay Pins, Itens e Colecionáveis não rolam mais a página inteira. A lista ainda rola quando tem mais entradas do que cabem.",

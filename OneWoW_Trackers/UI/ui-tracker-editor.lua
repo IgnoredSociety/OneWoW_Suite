@@ -71,6 +71,88 @@ local function WriteQuestID(card, questID)
     if card._field_questID then card._field_questID:SetText(text) end
 end
 
+local function GetActiveQuestID()
+    local questID = C_SuperTrack.GetSuperTrackedQuestID()
+    if questID and questID > 0 then return questID end
+    questID = C_QuestLog.GetSelectedQuest()
+    if questID and questID > 0 then return questID end
+    questID = C_QuestLog.GetQuestIDForQuestWatchIndex(1)
+    if questID and questID > 0 then return questID end
+    return nil
+end
+
+local function CanAutoTitle(dialog, nameBox)
+    local current = strtrim(nameBox:GetText() or "")
+    return current == "" or current == dialog._autoTitle
+end
+
+local function ApplyAutoTitle(dialog, title)
+    local nameBox = dialog._nameBox
+    if not nameBox or not title or title == "" then return end
+    if not CanAutoTitle(dialog, nameBox) then return end
+    dialog._autoTitle = title
+    dialog._applyingTitle = true
+    nameBox:SetText(title)
+    nameBox:SetTextColor(OneWoW_GUI:GetThemeColor("TEXT_PRIMARY"))
+    dialog._applyingTitle = false
+end
+
+local function FillNameFromQuest(nameBox, questID)
+    if not nameBox then return end
+    local dialog = nameBox._titleDialog
+    if dialog then
+        local refresh = dialog._activeCard and dialog._activeCard._refreshTitle
+        if refresh then
+            refresh()
+        end
+        return
+    end
+    if strtrim(nameBox:GetText() or "") ~= "" then return end
+    local title = C_QuestLog.GetTitleForQuestID(questID)
+    if title and title ~= "" then
+        nameBox:SetText(title)
+        nameBox:SetTextColor(OneWoW_GUI:GetThemeColor("TEXT_PRIMARY"))
+    end
+end
+
+local function AppendQuestID(card, questID)
+    local box = card._field_questIDs
+    if not box then
+        WriteQuestID(card, questID)
+        return
+    end
+    local text = strtrim(box:GetText() or "")
+    local ids = {}
+    local seen = {}
+    if text ~= "" then
+        for part in text:gmatch("[^,%s]+") do
+            local n = tonumber(part)
+            if n then
+                tinsert(ids, n)
+                seen[n] = true
+            end
+        end
+    end
+    if not seen[questID] then
+        tinsert(ids, questID)
+    end
+    box:SetText(table.concat(ids, ", "))
+end
+
+local function FillActiveQuest(card, append)
+    local questID = GetActiveQuestID()
+    if not questID then
+        FillMsg("TRACKER_FILL_NO_ACTIVE_QUEST")
+        return
+    end
+    if append then
+        AppendQuestID(card, questID)
+    else
+        WriteQuestID(card, questID)
+    end
+    FillNameFromQuest(card._nameBox, questID)
+end
+
 local function WriteLockWaypoint(card, lock)
     if not lock.mapID or not lock.x or not lock.y then return end
     if card._wpMap then card._wpMap:SetText(tostring(lock.mapID)) end
@@ -160,7 +242,9 @@ local function FillEncounterFromCurrent(card, nameBox)
     local box = card._field_encounterID
     if box then box:SetText(tostring(displayID)) end
     card._encounterFill = info
-    if nameBox and info.name then
+    if card._refreshTitle then
+        card._refreshTitle()
+    elseif nameBox and info.name then
         nameBox:SetText(info.name)
         nameBox:SetTextColor(OneWoW_GUI:GetThemeColor("TEXT_PRIMARY"))
     end
@@ -358,6 +442,7 @@ local SAVE_ROW_H = 26
 -- than the dialog hero (LEFT+RIGHT is not laid out at measure time).
 local CARD_TITLE_H = 28
 local CARD_DESC_PAD = 14
+local CARD_COLLAPSED_H = 28
 local TYPE_CARD_DESC_WRAP = 500
 
 local function CardHeaderHeight(descHeight)
@@ -393,6 +478,7 @@ local function RecalcQuestRareUI(card)
             card:SetHeight(card._expandedHeight)
             if card._reflow then card._reflow() end
         end
+        if card._refreshTitle then card._refreshTitle() end
     end
 end
 
@@ -825,10 +911,8 @@ local function AttachCardExtra(card, cat, fieldRow, layout, existing, isNew)
             if not lock then return end
             WriteQuestID(card, lock.questID)
             WriteLockWaypoint(card, lock)
-            local nameBox = card._nameBox
-            if nameBox then
-                local _, shortName = RareLabel(lock)
-                nameBox:SetText(shortName)
+            if card._refreshTitle then
+                card._refreshTitle()
             end
         end
         card._rareSearch = rareSearch
@@ -968,6 +1052,45 @@ local function ReadTimerCard(card)
         hours = 1
     end
     return "custom_timer", { interval = hours * 3600 }
+end
+
+local function ReadCardForTitle(card, cat)
+    if cat.extra == "vault" then
+        return ReadVaultCard(card)
+    elseif cat.extra == "profession" then
+        return ReadProfessionCard(card)
+    elseif cat.extra == "quest" then
+        return ReadQuestCard(card)
+    elseif cat.extra == "timer" then
+        return ReadTimerCard(card)
+    end
+    local trackParams = {}
+    for _, field in ipairs(Schema.GetFields(cat.trackType)) do
+        local widget = card["_field_" .. field.key]
+        local val = ReadFieldWidget(widget, field)
+        if val ~= nil then
+            trackParams[field.key] = val
+        elseif field.default ~= nil then
+            trackParams[field.key] = tonumber(field.default) or field.default
+        end
+    end
+    return cat.trackType, trackParams
+end
+
+local function HookTitleRefresh(widget, refresh)
+    if not widget then return end
+    if widget._box then
+        widget._box:HookScript("OnTextChanged", refresh)
+    elseif widget.HookScript and widget.GetText then
+        widget:HookScript("OnTextChanged", refresh)
+    end
+    if widget.GetValue then
+        local prev = widget.onSelect
+        widget.onSelect = function(...)
+            if prev then prev(...) end
+            refresh()
+        end
+    end
 end
 
 local OBJ_HOST_EMPTY_H = 8
@@ -2237,7 +2360,13 @@ function TE_UI:ShowStepEditor(listID, sectionKey, stepKey, callback)
                         return
                     end
                     local stepName = strtrim(frame._nameBox:GetText() or "")
-                    if stepName == "" then stepName = existing and existing.label or L["TRACKER_NEW_STEP"] end
+                    if stepName == "" then
+                        local fallbackType = existing and existing.trackType or "manual"
+                        local fallbackParams = existing and existing.trackParams or {}
+                        stepName = ns.TrackerStepTitle.Build(fallbackType, fallbackParams)
+                            or (existing and existing.label)
+                            or L["TRACKER_NEW_STEP"]
+                    end
                     local changes = { label = stepName }
                     if isEdit then
                         changes.trackType = existing.trackType
@@ -2287,6 +2416,14 @@ function TE_UI:ShowStepEditor(listID, sectionKey, stepKey, callback)
     iconButton:SetPoint("RIGHT", hero, "RIGHT")
     if existing then nameBox:SetText(ns.TrackerPresets:DisplayText(existing.label) or "") end
     dialog._nameBox = nameBox
+    nameBox._titleDialog = dialog
+    nameBox:HookScript("OnTextChanged", function(myself)
+        if dialog._applyingTitle then return end
+        local current = strtrim(myself:GetText() or "")
+        if current == "" then
+            dialog._autoTitle = nil
+        end
+    end)
 
     local trackCheck = OneWoW_GUI:CreateCheckbox(hero, { label = L["TRACKER_TRACK_AS_TASK"] })
     trackCheck:SetPoint("TOPLEFT", nameBox, "BOTTOMLEFT", 0, -8)
@@ -2493,7 +2630,7 @@ function TE_UI:ShowStepEditor(listID, sectionKey, stepKey, callback)
     trackingCard:SetContentHeight((-typeListTop) + TYPE_LIST_H)
 
     local allCards = {}
-    local CARD_GAP = 3
+    local CARD_GAP = 8
 
     local function ReflowCards()
         local y = 0
@@ -2515,8 +2652,8 @@ function TE_UI:ShowStepEditor(listID, sectionKey, stepKey, callback)
                 if c._fillBtn then c._fillBtn:Hide() end
                 if c._titleBtn then c._titleBtn:Hide() end
                 if c._rarePane then c._rarePane:Hide() end
-                local baseH = CardHeaderHeight(c._descHeight)
-                c:SetHeight(baseH)
+                if c._descFS then c._descFS:Hide() end
+                c:SetHeight(CARD_COLLAPSED_H)
                 c:SetBackdropColor(OneWoW_GUI:GetThemeColor("BG_SECONDARY"))
                 c:SetBackdropBorderColor(OneWoW_GUI:GetThemeColor("BORDER_SUBTLE"))
                 if c._titleFS then c._titleFS:SetTextColor(OneWoW_GUI:GetThemeColor("TEXT_PRIMARY")) end
@@ -2531,9 +2668,7 @@ function TE_UI:ShowStepEditor(listID, sectionKey, stepKey, callback)
             fields = {}
         end
 
-        local card = OneWoW_GUI:CreateChromeButton(scrollChild, {
-            backdrop = BACKDROP_SIMPLE,
-        })
+        local card = OneWoW_GUI:CreateChromeButton(scrollChild, {})
 
         if isActive then
             card:SetBackdropColor(OneWoW_GUI:GetThemeColor("BG_ACTIVE"))
@@ -2569,10 +2704,16 @@ function TE_UI:ShowStepEditor(listID, sectionKey, stepKey, callback)
         descFS:SetTextColor(OneWoW_GUI:GetThemeColor("TEXT_MUTED"))
 
         local descHeight = HintHeight(descFS, TYPE_CARD_DESC_WRAP)
-        local cardHeight = CardHeaderHeight(descHeight)
+        local cardHeight = CARD_COLLAPSED_H
+        if not isActive then
+            descFS:Hide()
+        else
+            cardHeight = CardHeaderHeight(descHeight)
+        end
 
         card._cat = cat
         card._descHeight = descHeight
+        card._descFS = descFS
         card._titleFS = titleFS
         card._nameBox = nameBox
         card._wpMap = dialog._wpMap
@@ -2581,7 +2722,8 @@ function TE_UI:ShowStepEditor(listID, sectionKey, stepKey, callback)
         card._reflow = ReflowCards
 
         if CardHasEditor(cat, fields) then
-            local fieldY = -(cardHeight)
+            local headerH = CardHeaderHeight(descHeight)
+            local fieldY = -headerH
             local fieldRow = CreateFrame("Frame", nil, card)
             fieldRow:SetPoint("TOPLEFT", card, "TOPLEFT", 10, fieldY)
             fieldRow:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, fieldY)
@@ -2608,6 +2750,32 @@ function TE_UI:ShowStepEditor(listID, sectionKey, stepKey, callback)
             AttachCardExtra(card, cat, fieldRow, layout, existing, isNew)
             fieldRow:SetHeight(FieldLayoutHeight(layout))
 
+            card._refreshTitle = function()
+                local trackType, trackParams = ReadCardForTitle(card, cat)
+                if not trackType then return end
+                ApplyAutoTitle(dialog, ns.TrackerStepTitle.Build(trackType, trackParams))
+                C_Timer.After(0.4, function()
+                    if not dialog:IsShown() or dialog._activeCard ~= card then return end
+                    local laterType, laterParams = ReadCardForTitle(card, cat)
+                    if laterType then
+                        ApplyAutoTitle(dialog, ns.TrackerStepTitle.Build(laterType, laterParams))
+                    end
+                end)
+            end
+            local refreshTitle = card._refreshTitle
+            for _, field in ipairs(fields) do
+                HookTitleRefresh(card["_field_" .. field.key], refreshTitle)
+            end
+            HookTitleRefresh(card._field_questIDs, refreshTitle)
+            HookTitleRefresh(card._field_questID, refreshTitle)
+            HookTitleRefresh(card._scopeDD, refreshTitle)
+            HookTitleRefresh(card._vaultDD, refreshTitle)
+            HookTitleRefresh(card._profDD, refreshTitle)
+            HookTitleRefresh(card._taskDD, refreshTitle)
+            HookTitleRefresh(card._field_spellIDs, refreshTitle)
+            HookTitleRefresh(card._field_catchupCurrency, refreshTitle)
+            HookTitleRefresh(card._hoursBox, refreshTitle)
+
             local rarePane = card._rarePane
             if rarePane then
                 rarePane:SetPoint("TOPLEFT", fieldRow, "BOTTOMLEFT", 0, 0)
@@ -2616,7 +2784,7 @@ function TE_UI:ShowStepEditor(listID, sectionKey, stepKey, callback)
             else
                 saveFieldBtn:SetPoint("TOPLEFT", fieldRow, "BOTTOMLEFT", 0, -4)
             end
-            local expandedHeight = cardHeight + fieldRow:GetHeight() + SAVE_ROW_H
+            local expandedHeight = headerH + fieldRow:GetHeight() + SAVE_ROW_H
             card._expandedHeight = expandedHeight
 
             local fillBtn
@@ -2628,12 +2796,20 @@ function TE_UI:ShowStepEditor(listID, sectionKey, stepKey, callback)
                     if cat.trackType == "coordinates" then
                         FillSharedWaypoint(dialog)
                     end
+                    if card._refreshTitle then card._refreshTitle() end
                 end)
                 card._fillBtn = fillBtn
             elseif cat.extra == "quest" then
                 fillBtn = OneWoW_GUI:CreateFitTextButton(card, { text = L["TRACKER_FILL_FROM_TARGET"], height = 22 })
                 fillBtn:SetPoint("LEFT", saveFieldBtn, "RIGHT", 8, 0)
-                fillBtn:SetScript("OnClick", function() FillRareFromTarget(card) end)
+                fillBtn:SetScript("OnClick", function()
+                    if card._scopeDD and card._scopeDD:GetValue() == "rare_quest" then
+                        FillRareFromTarget(card)
+                    else
+                        FillActiveQuest(card, false)
+                    end
+                    if card._refreshTitle then card._refreshTitle() end
+                end)
                 card._fillBtn = fillBtn
             end
 
@@ -2651,6 +2827,9 @@ function TE_UI:ShowStepEditor(listID, sectionKey, stepKey, callback)
                 if fillBtn then fillBtn:Show() end
                 if titleBtn then titleBtn:Show() end
                 dialog._activeCard = card
+                if not isEdit then
+                    card._refreshTitle()
+                end
             else
                 fieldRow:Hide()
                 saveFieldBtn:Hide()
@@ -2660,9 +2839,6 @@ function TE_UI:ShowStepEditor(listID, sectionKey, stepKey, callback)
             end
 
             card._doSave = function()
-                local stepName = strtrim(nameBox:GetText() or "")
-                if stepName == "" then stepName = cat.titleText or L[cat.titleKey] end
-
                 local trackType = cat.trackType
                 local trackParams = {}
                 if cat.extra == "vault" then
@@ -2697,6 +2873,12 @@ function TE_UI:ShowStepEditor(listID, sectionKey, stepKey, callback)
                     end
                 end
 
+                local stepName = strtrim(nameBox:GetText() or "")
+                if stepName == "" or stepName == dialog._autoTitle then
+                    stepName = ns.TrackerStepTitle.Build(trackType, trackParams) or stepName
+                end
+                if stepName == "" then stepName = cat.titleText or L[cat.titleKey] end
+
                 local changes = {
                     label = stepName,
                     trackType = trackType,
@@ -2727,6 +2909,9 @@ function TE_UI:ShowStepEditor(listID, sectionKey, stepKey, callback)
         card:SetScript("OnClick", function(myself)
             if not CardHasEditor(cat, fields) then
                 local stepName = strtrim(nameBox:GetText() or "")
+                if stepName == "" or stepName == dialog._autoTitle then
+                    stepName = ns.TrackerStepTitle.Build(cat.trackType, {}) or stepName
+                end
                 if stepName == "" then stepName = cat.titleText or L[cat.titleKey] end
 
                 local changes = {
@@ -2744,12 +2929,14 @@ function TE_UI:ShowStepEditor(listID, sectionKey, stepKey, callback)
                 CollapseAllExcept(myself)
                 myself._expanded = true
                 dialog._activeCard = myself
+                if myself._descFS then myself._descFS:Show() end
                 if myself._fieldRow then myself._fieldRow:Show() end
                 if myself._saveFieldBtn then myself._saveFieldBtn:Show() end
                 if myself._fillBtn then myself._fillBtn:Show() end
                 if myself._titleBtn then myself._titleBtn:Show() end
                 RecalcQuestRareUI(myself)
                 myself:SetHeight(myself._expandedHeight or (CardHeaderHeight(descHeight) + FIELD_ROW_H + SAVE_ROW_H))
+                if myself._refreshTitle then myself._refreshTitle() end
                 myself:SetBackdropColor(OneWoW_GUI:GetThemeColor("BG_ACTIVE"))
                 myself:SetBackdropBorderColor(OneWoW_GUI:GetThemeColor("BORDER_ACCENT"))
                 titleFS:SetTextColor(OneWoW_GUI:GetThemeColor("TEXT_ACCENT"))

@@ -60,6 +60,7 @@ Core\Evaluators\Location.lua
 Core\Encounter.lua
 Core\TrackerEngine.lua
 Core\TrackerPresets.lua
+Core\TrackerStepTitle.lua
 Core\TrackerMap.lua
 
 # Main

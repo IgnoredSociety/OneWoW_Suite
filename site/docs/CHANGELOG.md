@@ -1,6 +1,9 @@
 # OneWoW Suite Changelog
 
 # Trackers
+- Leaving a step title blank fills in a title from the type and the IDs you entered, such as Collect x10 and the item name.
+- The list of step types is easier to scan. Each type is its own row, and the help text shows when you pick that type.
+- Click a quest name on a step to open that quest in Catalog.
 - Tracker list imports now read the exported data without running any code.
 - The Campaign Weekly Tracker: Midnight preset is no longer included. A list already created from it stays as a normal list.
 - The Dusting for Moths list is grouped by the three Harandar moth sets. Click a moth to set a waypoint.

@@ -1240,7 +1240,9 @@ function ns.UI.CreateTrackerTab(parent)
                 stepLabel:SetPoint("RIGHT", stepEditBtn, "LEFT", -6, 0)
                 stepLabel:SetJustifyH("LEFT")
                 stepLabel:SetWordWrap(false)
-                stepLabel:SetText(ns.TrackerPresets:DisplayText(step.label) or L["TRACKER_STEP_FALLBACK"])
+                local stepPlain = ns.TrackerPresets:DisplayText(step.label) or L["TRACKER_STEP_FALLBACK"]
+                stepLabel:SetText(ns.TrackerStepTitle.FormatLabel(step, stepPlain))
+                ns.TrackerStepTitle.BindLabel(stepLabel, step)
                 stepRow._checkBtn = checkBtn
                 stepRow._stepLabel = stepLabel
                 PlaceStepIcons(stepRow, list, step, isComplete)

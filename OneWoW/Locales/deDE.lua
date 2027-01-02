@@ -985,6 +985,8 @@ ns.Locale:Register(ADDON_NAME, "deDE", {
     ["WHATS_NEW_R7_TRACKERS_BODY"] = "Trackers wurde neu geschrieben und optimiert. Es läuft nur mit Core, auf Retail und Forever.",
     ["WHATS_NEW_R7_TRFEAT_TITLE"] = "Filter und Pins",
     ["WHATS_NEW_R7_TRFEAT_BODY"] = "Ein Tracker kann Abschnitte nach Fraktion, Beruf oder Kalender ausblenden. Anheften, bearbeiten oder als Favorit markieren geht von der Zeile aus.",
+    ["WHATS_NEW_H_TRTITLE_TITLE"] = "Schritt-Titel und Typen",
+    ["WHATS_NEW_H_TRTITLE_BODY"] = "Wenn du einen Schritt-Titel leer laesst, fuellt Trackers ihn aus Typ und eingegebenen IDs. Die Typliste ist leichter zu lesen, und ein Questname oeffnet die Quest im Katalog.",
     ["WHATS_NEW_R7_NOTES_BODY"] = "Notes wurde neu geschrieben und optimiert. Es läuft nur mit Core, auf Retail und Forever.",
     ["WHATS_NEW_R7_NOTESFEAT_TITLE"] = "Pins und Notizen",
     ["WHATS_NEW_R7_NOTESFEAT_BODY"] = "Durchsuche OneWay Pins, docke die Pinliste an eine Zonennotiz an und bearbeite eine angeheftete Notiz vom Pin aus.",
@@ -1287,6 +1289,9 @@ ns.Locale:Register(ADDON_NAME, "deDE", {
     ["WHATS_NEW_C_TR_008"] = "Bearbeiten an einem Tracker enthält jetzt Fraktion, Beruf und Kalenderereignis. Diese blenden nicht passende Abschnitte auf dem angehefteten Tracker aus. Ein Abschnitt auf Allianz oder Horde zeigt das in seiner Kopfzeile.",
     ["WHATS_NEW_C_TR_009"] = "Wenn nichts auf einem angehefteten Tracker für diesen Charakter gilt, sagt der Pin das, statt leer zu bleiben.",
     ["WHATS_NEW_C_TR_010"] = "Eigene Liste erstellen fragt nicht mehr nach einem Symbol. Das Listensymbol setzt du spaeter unter Liste bearbeiten.",
+    ["WHATS_NEW_C_TR_011"] = "Ein leerer Schritt-Titel wird aus Typ und eingegebenen IDs gefuellt, etwa Collect x10 und dem Gegenstandsnamen.",
+    ["WHATS_NEW_C_TR_012"] = "Die Liste der Schritt-Typen ist leichter zu lesen. Jeder Typ ist eine eigene Zeile, der Hilfetext erscheint beim Auswaehlen.",
+    ["WHATS_NEW_C_TR_013"] = "Klicke einen Questnamen auf einem Schritt, um die Quest im Katalog zu oeffnen.",
 
     ["WHATS_NEW_C_NOTES_001"] = "Notes wurde neu geschrieben und optimiert. Es läuft nur mit Core, auf Retail und Forever.",
     ["WHATS_NEW_C_NOTES_002"] = "Notizen, Spieler, NSCs, Zonen, OneWay Pins, Gegenstände und Sammelobjekte scrollen nicht mehr die ganze Seite. Die Liste scrollt weiterhin, wenn sie mehr Einträge hat, als passen.",

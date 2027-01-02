@@ -987,6 +987,8 @@ OneWoW.Locale:Register("OneWoW", "koKR", {
     ["WHATS_NEW_R7_TRACKERS_BODY"] = "Trackers를 다시 작성하고 최적화했습니다. Core만으로 실행되며, Retail과 Forever에서 동작합니다.",
     ["WHATS_NEW_R7_TRFEAT_TITLE"] = "필터와 핀",
     ["WHATS_NEW_R7_TRFEAT_BODY"] = "추적기는 진영, 전문 기술, 달력으로 섹션을 숨길 수 있습니다. 행에서 고정, 편집, 즐겨찾기를 할 수 있습니다.",
+    ["WHATS_NEW_H_TRTITLE_TITLE"] = "단계 제목과 유형",
+    ["WHATS_NEW_H_TRTITLE_BODY"] = "단계 제목을 비워 두면 Trackers가 유형과 입력한 ID로 채웁니다. 단계 유형 목록을 읽기 쉽고, 단계의 퀘스트 이름을 누르면 카탈로그에서 해당 퀘스트가 열립니다.",
     ["WHATS_NEW_R7_NOTES_BODY"] = "Notes를 다시 작성하고 최적화했습니다. Core만으로 실행되며, Retail과 Forever에서 동작합니다.",
     ["WHATS_NEW_R7_NOTESFEAT_TITLE"] = "핀과 메모",
     ["WHATS_NEW_R7_NOTESFEAT_BODY"] = "OneWay Pins를 검색하고, 핀 목록을 지역 메모에 붙이고, 핀에서 고정된 메모를 편집합니다.",
@@ -1289,6 +1291,9 @@ OneWoW.Locale:Register("OneWoW", "koKR", {
     ["WHATS_NEW_C_TR_008"] = "추적기의 편집에는 이제 진영, 전문 기술, 달력 일정이 있습니다. 그것들은 고정된 추적기에서 맞지 않는 섹션을 숨깁니다. 얼라이언스 또는 호드로 정한 섹션은 머리글에 그것을 보여 줍니다.",
     ["WHATS_NEW_C_TR_009"] = "고정된 추적기에서 이 캐릭터에 해당하는 것이 없으면, 핀은 빈칸으로 남지 않고 그렇다고 말합니다.",
     ["WHATS_NEW_C_TR_010"] = "사용자 목록 만들기에서 더 이상 아이콘을 묻지 않습니다. 목록 아이콘은 나중에 목록 편집에서 정합니다.",
+    ["WHATS_NEW_C_TR_011"] = "단계 제목을 비워 두면 유형과 입력한 ID로 채워집니다. 예: Collect x10과 아이템 이름.",
+    ["WHATS_NEW_C_TR_012"] = "단계 유형 목록을 읽기 쉽습니다. 각 유형이 한 줄이고, 고르면 도움말이 표시됩니다.",
+    ["WHATS_NEW_C_TR_013"] = "단계의 퀘스트 이름을 누르면 카탈로그에서 해당 퀘스트가 열립니다.",
 
     ["WHATS_NEW_C_NOTES_001"] = "Notes를 다시 작성하고 최적화했습니다. Core만으로 실행되며, Retail과 Forever에서 동작합니다.",
     ["WHATS_NEW_C_NOTES_002"] = "Notes, 플레이어, NPC, 지역, OneWay Pins, 아이템, 수집품은 더 이상 페이지 전체를 스크롤하지 않습니다. 목록은 들어갈 수 있는 것보다 항목이 많을 때 여전히 스크롤됩니다.",

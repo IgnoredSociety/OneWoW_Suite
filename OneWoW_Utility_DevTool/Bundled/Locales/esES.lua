@@ -987,6 +987,8 @@ OneWoW.Locale:Register("OneWoW", "esES", {
     ["WHATS_NEW_R7_TRACKERS_BODY"] = "Trackers se reescribió y se optimizó. Funciona solo con Core, en Retail y Forever.",
     ["WHATS_NEW_R7_TRFEAT_TITLE"] = "Filtros y pines",
     ["WHATS_NEW_R7_TRFEAT_BODY"] = "Un rastreador puede ocultar secciones por facción, profesión o calendario. Fija, edita o marca como favorito desde la fila.",
+    ["WHATS_NEW_H_TRTITLE_TITLE"] = "Titulos y tipos de paso",
+    ["WHATS_NEW_H_TRTITLE_BODY"] = "Si dejas vacio el titulo de un paso, Trackers lo rellena con el tipo y los ID que escribiste. La lista de tipos se lee mejor, y el nombre de una mision abre esa mision en el catalogo.",
     ["WHATS_NEW_R7_NOTES_BODY"] = "Notes se reescribió y se optimizó. Funciona solo con Core, en Retail y Forever.",
     ["WHATS_NEW_R7_NOTESFEAT_TITLE"] = "Pines y notas",
     ["WHATS_NEW_R7_NOTESFEAT_BODY"] = "Busca en OneWay Pins, acopla la lista de pines a una nota de zona y edita una nota fijada desde el pin.",
@@ -1289,6 +1291,9 @@ OneWoW.Locale:Register("OneWoW", "esES", {
     ["WHATS_NEW_C_TR_008"] = "Editar en un rastreador incluye ahora Facción, profesión y evento del calendario. Esos ocultan las secciones que no coinciden en el rastreador fijado. Una sección puesta en Alianza u Horda lo muestra en su encabezado.",
     ["WHATS_NEW_C_TR_009"] = "Si nada de un rastreador fijado aplica a este personaje, el pin lo dice en lugar de quedarse en blanco.",
     ["WHATS_NEW_C_TR_010"] = "Crear lista personalizada ya no pide un icono. Pon el icono de la lista despues desde Editar lista.",
+    ["WHATS_NEW_C_TR_011"] = "Un titulo de paso vacio se rellena con el tipo y los ID que escribiste, como Collect x10 y el nombre del objeto.",
+    ["WHATS_NEW_C_TR_012"] = "La lista de tipos de paso se lee mejor. Cada tipo es su propia fila, y la ayuda aparece al elegirlo.",
+    ["WHATS_NEW_C_TR_013"] = "Pulsa el nombre de una mision en un paso para abrir esa mision en el catalogo.",
 
     ["WHATS_NEW_C_NOTES_001"] = "Notes se reescribió y se optimizó. Funciona solo con Core, en Retail y Forever.",
     ["WHATS_NEW_C_NOTES_002"] = "Notas, Jugadores, PNJ, Zonas, OneWay Pins, Objetos y Coleccionables ya no desplazan toda la página. La lista sigue desplazándose cuando tiene más entradas de las que caben.",
