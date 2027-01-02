@@ -1,0 +1,139 @@
+## 1WData: Supported
+## AddonSites: Curse, Wago, WoWInterface
+## Interface: 120200, 120107, 120105
+## AllowLoadGameType: standard, mainline
+## ExcludeLoadGameType: classic
+## Version: R7.2612.2922
+## Title: |cFFFFD100OneWoW|r - |cFF00FF00Bags|r
+## Notes: Unified bag interface for World of Warcraft. Part of the OneWoW Suite.
+## Author: Ignored Society LLC
+
+## RequiredDeps: OneWoW
+## OptionalDeps: TradeSkillMaster, Baganator, Masque
+## LoadOnDemand: 1
+## Category: OneWoW
+## Group: OneWoW
+
+## SavedVariables: OneWoW_Bags_DB
+
+## IconTexture: Interface\AddOns\OneWoW\Media\Icons\Crests\Crests-Other\OneWoW-Crest-Gold.png
+
+## X-Website: https://onewow.net/
+## X-Category: |cFFFFD100OneWoW|r
+## X-BugGrabber-Display: OneWow
+
+# Locales
+Flavor/Retail/Load.lua
+Locales\LocaleManager.lua
+Locales\enUS.lua
+Locales\koKR.lua
+Locales\frFR.lua
+Locales\deDE.lua
+Locales\zhCN.lua
+Locales\esES.lua
+Locales\zhTW.lua
+Locales\esMX.lua
+Locales\ruRU.lua
+Locales\ptBR.lua
+Locales\itIT.lua
+
+# Core
+Core\Profile.lua
+Core\LayoutDebug.lua
+Core\OverlayFlashDebug.lua
+Core\Constants.lua
+Core\SectionDefaults.lua
+Core\Database.lua
+Core/API.lua
+Core\BagEquip.lua
+Core\BlizzardBankHost.lua
+Core\Events.lua
+Core\Explorer.lua
+
+# Data
+Data\CategoryRefs.lua
+Data\ItemTypeExpr.lua
+Data\Sorting.lua
+Data\Categories.lua
+Data\CategoryOrigin.lua
+Data\BaganatorDefaultMap.lua
+
+# Modules
+Modules\ItemPool.lua
+Modules\ItemButton.lua
+Modules\BagSet.lua
+Modules\BankSet.lua
+Modules\GuildBankSet.lua
+Modules\SavedItemButton.lua
+Modules\SavedInventory.lua
+Modules\CategoryManagerBase.lua
+Modules\CategoryManager.lua
+Modules\BankCategoryManager.lua
+Modules\GuildBankCategoryManager.lua
+
+# Import/Export
+ImportExport\Util.lua
+ImportExport\Serializer.lua
+ImportExport\Backup.lua
+ImportExport\SyntaxTranslators\Registry.lua
+ImportExport\SyntaxTranslators\SearchKeywordLocale.lua
+ImportExport\SyntaxTranslators\Syndicator.lua
+ImportExport\Planner.lua
+ImportExport\Applier.lua
+ImportExport\ConfigCleanup.lua
+
+# Integrations
+Integrations\OneWoWBagsIntegration.lua
+Integrations\OneWoWTooltips.lua
+Integrations\TSMIntegration.lua
+Integrations\BaganatorImport.lua
+Integrations\Masque.lua
+
+# GUI helpers (before Controllers - BankController uses WindowHelpers at runtime)
+GUI\WindowHelpers.lua
+
+# Controllers
+Controllers\WindowLayoutController.lua
+Controllers\BagsController.lua
+Controllers\BankController.lua
+Controllers\GuildBankController.lua
+Controllers\SettingsController.lua
+Controllers\CategoryController.lua
+
+# Views
+Views\ListView.lua
+Views\CategoryViewHelpers.lua
+Views\CategoryView.lua
+Views\BagView.lua
+Views\BankCategoryView.lua
+Views\BankTabView.lua
+Views\GuildBankTabView.lua
+Views\InventoryDisplay.lua
+
+# GUI
+GUI\InfoBarFactory.lua
+GUI\InfoBar.lua
+GUI\BagsBar.lua
+GUI\BankInfoBar.lua
+GUI\BarHelpers.lua
+GUI\BankBar.lua
+GUI\GuildBankInfoBar.lua
+GUI\GuildBankBar.lua
+GUI\GuildBankLog.lua
+GUI\BankWindow.lua
+GUI\GuildBankWindow.lua
+GUI\ImportPreview.lua
+GUI\CleanupPreview.lua
+GUI\CategoryManager.lua
+GUI\CategoryManagerDrag.lua
+GUI\CategoryManagerList.lua
+GUI\CategoryManagerEditor.lua
+GUI\CategoryManagerImport.lua
+GUI\Settings.lua
+Search.lua
+GUI\MainWindow.lua
+GUI\ui-test.lua
+
+# Main
+OneWoW_Bags.lua
+SelfTest.lua

@@ -1,0 +1,23 @@
+local _, ns = ...
+local M = ns.ModuleRegistry:Current()
+if not M then return end
+
+OneWoW.Locale:Register(M._scope, "deDE", {
+
+    ["PROFPANEL_TITLE"] = "Berufepanel",
+    ["PROFPANEL_DESC"] = "Zeigt ein Begleitpanel neben dem Berufefenster mit Erweiterungs-Fertigkeitsaufschlüsselungen, Rezeptzahlen und Erstherstellungs-Verfolgung an.",
+    ["PROFPANEL_AUTO_SHOW"] = "Panel automatisch anzeigen",
+    ["PROFPANEL_STATS_TITLE"] = "Berufepanel",
+    ["PROFPANEL_NO_EXPANSION_DATA"] = "Keine Erweiterungsdaten verfügbar.\nÖffne einen Beruf, um zu scannen.",
+    ["PROFPANEL_NO_ALT_DATA"] = "Keine anderen Twinks mit diesem Beruf gefunden",
+    ["PROFPANEL_OTHER_ALTS"] = "Andere Twinks mit diesem Beruf",
+    ["PROFPANEL_LAST_SCANNED"] = "Zuletzt gescannt: %s",
+
+    ["PROFPANEL_TOTAL"] = "Gesamt:",
+    ["PROFPANEL_KNOWN"] = "Bekannt:",
+    ["PROFPANEL_MISSING"] = "Fehlend:",
+    ["PROFPANEL_FIRST_CRAFT"] = "Erstherstellung:",
+    ["PROFPANEL_AND_MORE"] = "... und %d weitere",
+    ["PROFPANEL_SKILL"] = "Fertigkeit: %d/%d",
+
+})

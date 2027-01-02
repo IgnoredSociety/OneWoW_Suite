@@ -1,0 +1,61 @@
+OneWoW is a modular **World of Warcraft** addon suite for **Retail** and **WoW Forever**. One shared hub, optional features you turn on only when you need them, and eleven client languages. Copy folders into the AddOns folder for the game you play: Retail `World of Warcraft\_retail_\Interface\AddOns\`, or WoW Forever `World of Warcraft\_forever_\Interface\AddOns\`. The game loads the matching TOC automatically. See [Install](Install).
+
+Official site: [https://onewow.net/](https://onewow.net/). Source: [GitHub](https://github.com/IgnoredSociety/OneWoW_Suite).
+
+## Public source
+
+The suite is public so you can read the code, open an issue, or send a pull request. That is not a grant to republish OneWoW as your own addon.
+
+You may install and use the official build, tweak it privately, and contribute (including original QoL modules). You may not distribute a modified OneWoW, copy the suite into another addon, or drop credit. QoL modules show their author in the in-game Details dialog. Contributing a module is not exclusive ownership. Ignored Society LLC may edit the shipped copy, and credit stays with the original author until a rewrite. Copyright Ignored Society LLC. License: [LICENSE.md](https://github.com/IgnoredSociety/OneWoW_Suite/blob/main/LICENSE.md).
+
+## Who ships it
+
+OneWoW is owned by Ignored Society LLC. Two full-time developers maintain OneWoW.
+
+The code is there to inspect.
+
+## Quality bar
+
+We target **Retail 12.1+** and **WoW Forever**. The repo uses LuaLS API definitions and the same class of checks people talk about when they review addons. Feature modules unload when you turn them off. Shared UI and SavedVariables go through one toolkit instead of eleven one-off copies.
+
+We stand by what is in GitHub.
+
+## What the suite covers
+
+* [AltTracker](AltTracker) — account-wide alts, gold, professions, and progress
+* [Catalog](Catalog) — instances, vendors, professions, recipes, and quests
+* [Trackers](Trackers) — custom lists for guides, dailies, todos, and farm value
+* [Bags](Bags) — bag organization and search
+* [QoL](QoL), [Notes](Notes), [Shopping List](Shopping-List), [Mail](Mail), [Direct Deposit](Direct-Deposit)
+
+You do not need every folder. Enable what you use under Manage Features.
+
+## Web armory
+
+A free companion lives at [https://app.onewow.net/](https://app.onewow.net/). Sign in with Battle.net and see your roster, gear, gold, vault, collections, and progress on any device. An optional PC upload (OneWoW CompSync) fills bags, banks, and lockouts. In-game tracking stays in [AltTracker](AltTracker).
+
+### Send missing Catalog facts
+
+If you find a quest, NPC, or profession recipe Catalog does not have yet, OneWoW can flag it while you play. CompSync can send those flags so they may appear in a later OneWoW release. This does **not** upload your bags, gold, or settings.
+
+1. Play. Talk to NPCs, open quests, and open profession windows.
+2. Log out of WoW so the files are written.
+3. Sign in at [app.onewow.net](https://app.onewow.net/) and create an upload token.
+4. In CompSync, paste that token on **Cloud**, pick your account, then either leave **Also upload Contribute data** checked when you sync, or use the **Contribute** tab: **Refresh**, then **Upload Contribute data**.
+
+You will not see a Contribute page or new Catalog rows on the website. The facts wait for a later addon release. See [FAQ](FAQ) and [Catalog](Catalog).
+
+For how OneWoW sits next to Altoholic, All The Things, and Bagnon, see [Compare](Compare).
+
+## Related
+
+* [Compare](Compare)
+* [FAQ](FAQ)
+* [Catalog](Catalog)
+* [Install](Install)
+* [Developers](Developers)
+
+### Sources
+
+* [LICENSE.md](https://github.com/IgnoredSociety/OneWoW_Suite/blob/main/LICENSE.md)
+* [README.md](https://github.com/IgnoredSociety/OneWoW_Suite/blob/main/README.md)

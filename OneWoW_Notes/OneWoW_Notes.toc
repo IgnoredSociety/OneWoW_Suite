@@ -1,0 +1,95 @@
+## 1WData: Supported
+## AddonSites: Curse, Wago, WoWInterface
+## Interface: 120200, 120107, 120105
+## AllowLoadGameType: standard, mainline
+## ExcludeLoadGameType: classic
+## Version: R7.2612.2922
+## Title: |cFFFFD100OneWoW|r - |cFF00FF00Notes|r
+## Notes: OneWoW Addon that: provides note-taking for characters, NPCs, zones, items, and OneWay Pins.
+## Author: Ignored Society LLC
+
+## RequiredDeps: OneWoW
+## LoadOnDemand: 1
+## Category: OneWoW
+## Group: OneWoW
+
+## SavedVariables: OneWoW_Notes_DB
+
+## IconTexture: Interface\AddOns\OneWoW\Media\Icons\Crests\Crests-Other\OneWoW-Crest-Gold.png
+
+## X-Website: https://onewow.net/
+## X-Category: |cFFFFD100OneWoW|r
+## X-BugGrabber-Display: OneWow
+
+# Locales
+Flavor/Retail/Load.lua
+Locales\LocaleManager.lua
+Locales\enUS.lua
+Locales\koKR.lua
+Locales\frFR.lua
+Locales\deDE.lua
+Locales\zhCN.lua
+Locales\esES.lua
+Locales\zhTW.lua
+Locales\esMX.lua
+Locales\ruRU.lua
+Locales\ptBR.lua
+Locales\itIT.lua
+
+# Core
+Core\Constants.lua
+Core\Database.lua
+Core\API.lua
+Core\DataModule.lua
+Core\NotesConfig.lua
+Core\NotesData.lua
+Core\NotesCategories.lua
+Core\NotesTodos.lua
+Core\NotesHyperlinks.lua
+Core\NotesContextMenu.lua
+Core\PinSupport.lua
+Core\NotesPins.lua
+Core\ZonePins.lua
+Core\ItemsData.lua
+Core\ZonesData.lua
+Core\WayPinsData.lua
+Core\WayPinPacks.lua
+Core\WayPinsTooltip.lua
+Core\WayPinsVisual.lua
+Core\WayPinsMap.lua
+Core\WayPinsMapPanel.lua
+Core\WayPinsCompanion.lua
+Core\PlayersData.lua
+Core\NPCsData.lua
+Core\CollectiblesData.lua
+Search.lua
+Core\CollectiblesMerchant.lua
+
+# Main
+OneWoW_Notes.lua
+
+# UI - Framework
+UI\Framework.lua
+UI\ui-list-reorder.lua
+UI\ui-detail-editor.lua
+
+# UI - Tabs
+UI\t-notes.lua
+UI\t-players.lua
+UI\t-npcs.lua
+UI\t-zones.lua
+UI\t-waypins.lua
+UI\t-items.lua
+UI\t-collectibles.lua
+UI\t-settings.lua
+
+# UI - Dialogs
+UI\ui-notes-dialogs.lua
+UI\ui-waypin-dialog.lua
+UI\ui-waypin-settings.lua
+UI\ui-waypin-pack-dialogs.lua
+UI\ui-waypin-pack-detail.lua
+UI\ui-waypin-find.lua
+UI\ui-category-manager.lua
+UI\ui-test.lua
+SelfTest.lua

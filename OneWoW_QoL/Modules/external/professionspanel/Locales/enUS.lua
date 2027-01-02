@@ -1,0 +1,23 @@
+local _, ns = ...
+local M = ns.ModuleRegistry:Current()
+if not M then return end
+
+OneWoW.Locale:Register(M._scope, "enUS", {
+
+    ["PROFPANEL_TITLE"] = "Professions Panel",
+    ["PROFPANEL_DESC"] = "Shows a companion panel alongside the profession window with expansion skill breakdowns, recipe counts, and first craft tracking.",
+    ["PROFPANEL_AUTO_SHOW"] = "Auto-Show Panel",
+    ["PROFPANEL_STATS_TITLE"] = "Professions Panel",
+    ["PROFPANEL_NO_EXPANSION_DATA"] = "No expansion data available.\nOpen a profession to scan.",
+    ["PROFPANEL_NO_ALT_DATA"] = "No other alts found with this profession",
+    ["PROFPANEL_OTHER_ALTS"] = "Other Alts with this Profession",
+    ["PROFPANEL_LAST_SCANNED"] = "Last scanned: %s",
+
+    ["PROFPANEL_TOTAL"] = "Total:",
+    ["PROFPANEL_KNOWN"] = "Known:",
+    ["PROFPANEL_MISSING"] = "Missing:",
+    ["PROFPANEL_FIRST_CRAFT"] = "First Craft:",
+    ["PROFPANEL_AND_MORE"] = "... and %d more",
+    ["PROFPANEL_SKILL"] = "Skill: %d/%d",
+
+})

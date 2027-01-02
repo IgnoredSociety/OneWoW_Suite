@@ -1,0 +1,5 @@
+local ADDON_NAME = ...
+
+OneWoW.Locale:Register(ADDON_NAME, "deDE", {
+    ["ADDON_LOADED"] = "OneWoW CatDB: Berufsdaten geladen.",
+})

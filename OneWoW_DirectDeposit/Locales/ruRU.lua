@@ -1,0 +1,117 @@
+local ADDON_NAME = ...
+
+OneWoW.Locale:Register(ADDON_NAME, "ruRU", {
+
+    ["CTX_OPEN_DD"] = "Открыть Direct Deposit",
+    ["ADDON_TITLE"] = "Прямой депозит",
+    ["ADDON_SUBTITLE"] = "Автоматическое управление золотом в банке отряда",
+
+    ["TAB_GOLD"] = "Золото",
+
+    ["DIRECT_DEPOSIT_ENABLE"] = "Включить прямой депозит для всех персонажей",
+    ["GOLD_MANAGEMENT"] = "Управление золотом",
+    ["GOLD_TRANSFERS"] = "Автоматические переводы",
+    ["GOLD_ON_OPEN"] = "При открытии банка",
+    ["GOLD_OFF"] = "Прямой депозит выключен. Золото и предметы из списка не будут перемещаться автоматически.",
+    ["GOLD_NO_DIRECTION"] = "Золото останется на месте. Выберите внесение, снятие или оба варианта.",
+    ["GOLD_ZERO_WITHDRAW"] = "При цели 0 золото никогда не снимается. Для снятия укажите сумму больше нуля.",
+    ["GOLD_DEPOSIT_ONLY"] = "Вносить золото сверх %s. Не снимать.",
+    ["GOLD_WITHDRAW_ONLY"] = "Снимать доступное золото до достижения %s. Не вносить.",
+    ["GOLD_BOTH"] = "Оставлять у персонажа %s. Вносить излишки или снимать недостающее золото при наличии средств.",
+    ["ITEM_RULES_HELP"] = "Для автоматического внесения предметов из списка включите прямой депозит на вкладке Золото. При ручном внесении перемещаются только предметы из списка.",
+    ["SWEEP_HELP"] = "Эти два правила работают и при выключенном прямом депозите. Предметы из списков исключений и внесения пропускаются.",
+    ["KEEP_IN_BAGS"] = "Оставлять в сумках",
+    ["DIRECT_DEPOSIT_ENABLE_DESC"] = "Автоматически вносить или снимать золото из банка отряда для поддержания целевой суммы на персонаже при открытии банка.",
+
+    ["ACCOUNT_SETTINGS"] = "Настройки учетной записи",
+
+    ["CHARACTER_SETTINGS"] = "Переопределение для конкретного персонажа",
+
+
+    ["TARGET_GOLD"] = "Сумма для хранения на персонаже",
+    ["TARGET_GOLD_DESC"] = "Введите количество золота (в золотых монетах), которое вы хотите хранить на своем персонаже. Оставьте пустым, чтобы отключить автоматические переводы, пока не задано значение. 0 = не хранить золото на персонаже.",
+    ["GOLD"] = "золото",
+
+    ["DEPOSIT_ENABLE"] = "Вносить золото в банк отряда",
+    ["DEPOSIT_ENABLE_DESC"] = "Когда у вас больше целевой суммы, автоматически вносить излишки в банк отряда.",
+
+    ["WITHDRAW_ENABLE"] = "Снимать золото из банка отряда",
+    ["WITHDRAW_ENABLE_DESC"] = "Когда у вас меньше целевой суммы, автоматически снимать из банка отряда для достижения цели.",
+
+    ["ITEM_DEPOSIT_ENABLE"] = "Включить автоматическое внесение предметов",
+    ["ITEM_DEPOSIT_ENABLE_DESC"] = "Автоматически вносить определенные предметы в выбранный банк при открытии банка.",
+    ["ITEM_DEPOSIT_LIST"] = "Список предметов для автоматического внесения",
+    ["ITEM_DEPOSIT_WARBAND"] = "Отряд",
+    ["ITEM_DEPOSIT_PERSONAL"] = "Личный",
+
+    ["MINIMAP_TOOLTIP_HINT"] = "Щёлкните, чтобы открыть настройки",
+
+    ["ADDON_CHAT_PREFIX"] = "|cFFFFD100Direct Deposit:|r",
+
+    ["TAB_KEYBINDS"] = "Горячие клавиши",
+
+    ["KEYBIND_SECTION"] = "Клавиши быстрого добавления",
+    ["KEYBIND_DESC"] = "Наведите курсор на любой предмет и нажмите горячую клавишу, чтобы мгновенно добавить его в список внесения. Назначьте клавиши в Игровое меню > Назначение клавиш > OneWoW Direct Deposit.",
+    ["KEYBIND_ADD_PERSONAL"] = "Добавить предмет под курсором - Личный банк",
+    ["KEYBIND_ADD_WARBAND"] = "Добавить предмет под курсором - Банк отряда",
+    ["KEYBIND_ADD_GUILD"] = "Добавить предмет под курсором - Банк гильдии",
+    ["KEYBIND_NO_ITEM"] = "Предмет не найден - сначала наведите курсор на предмет.",
+
+    ["WARBOUND_SECTION"] = "Автовнесение отряда",
+    ["WARBOUND_ENABLE"] = "Автоматически вносить все предметы, привязанные к отряду",
+    ["WARBOUND_ENABLE_DESC"] = "При открытии любого банка автоматически вносит все привязанные к отряду (привязанные к аккаунту) предметы из ваших сумок в банк отряда. Предметы, уже находящиеся в списке внесения выше, исключаются.",
+    ["WARBOUND_SWEEP_CHAT"] = "|cFF00FF00Автоматически внесено|r |cFFFFFFFF%d|r предметов отряда в |cFF4A90E2банк отряда|r",
+
+    ["REAGENT_ENABLE"] = "Автоматически вносить все реагенты",
+    ["REAGENT_ENABLE_DESC"] = "При открытии банка отряда автоматически вносит реагенты для профессий из ваших сумок в банк отряда. Предметы из списка хранения, совпадающие с ключевыми словами или уже находящиеся в списке внесения, остаются в сумках.",
+    ["REAGENT_SWEEP_CHAT"] = "|cFF00FF00Автоматически внесено|r |cFFFFFFFF%d|r реагентов в |cFF4A90E2банк отряда|r",
+
+    ["WARBOUND_EXCLUDE_KEYWORD_LABEL"] = "Сохранять по ключевому слову",
+    ["WARBOUND_EXCLUDE_KEYWORD_DESC"] = "Предметы, совпадающие с этим выражением из ключевых слов, сохраняются в ваших сумках и никогда не вносятся автоматически. Используйте ключевые слова, такие как #potion, #flask, #elixir, #consumable, разделённые | для \"или\". Пример: #potion | #flask",
+    ["WARBOUND_EXCLUDE_ITEMS_LABEL"] = "Сохранять определённые предметы",
+
+    ["TOOLTIP_SECTION"] = "Наложение подсказки",
+    ["TOOLTIP_ENABLE"] = "Показывать статус внесения в подсказках",
+    ["TOOLTIP_ENABLE_DESC"] = "Предметы в очереди на внесение покажут банк назначения внизу своей подсказки.",
+    ["TOOLTIP_LABEL"] = "Внесение:",
+    ["TOOLTIP_PERSONAL"] = "Личный",
+    ["TOOLTIP_WARBAND"] = "Отряд",
+
+    ["BINDING_HEADER_ONEWOW_DIRECTDEPOSIT"] = "|cFF00FF00OneWoW|r Direct Deposit",
+    ["BINDING_NAME_ONEWOW_DIRECTDEPOSIT_TOGGLE"] = "Открыть/закрыть окно Direct Deposit",
+    ["BINDING_NAME_ONEWOW_DIRECTDEPOSIT_DEPOSIT"] = "Внести предметы сейчас",
+    ["BINDING_NAME_ONEWOW_DIRECTDEPOSIT_ADD_PERSONAL"] = "Быстрое добавление: Личный банк",
+    ["BINDING_NAME_ONEWOW_DIRECTDEPOSIT_ADD_WARBAND"] = "Быстрое добавление: Банк отряда",
+    ["BINDING_NAME_ONEWOW_DIRECTDEPOSIT_ADD_GUILD"] = "Быстрое добавление: Банк гильдии",
+    ["WARBAND_EXCLUDE_RULE_LABEL"] = "Правило исключения отряда",
+    ["MSG_FAILED_ADD_ITEM"] = "Не удалось добавить предмет",
+    ["MSG_ITEM_ALREADY_EXCLUDED"] = "Предмет уже исключен",
+    ["MSG_ITEM_EXCLUDED"] = "Предмет исключен",
+    ["MSG_INVALID_ITEM_OR_BANK"] = "Неверный ID предмета или тип банка",
+    ["MSG_ITEM_ALREADY_IN_LIST"] = "Предмет уже в списке",
+    ["MSG_ITEM_ADDED"] = "Предмет добавлен",
+    ["CHAT_GOLD_DEPOSITED"] = "|cFFE67E22Внесено|r %s в |cFF50C878%s|r",
+    ["CHAT_GOLD_WITHDREW"] = "|cFF4A90E2Снято|r %s из |cFF50C878%s|r",
+    ["CHAT_DEPOSIT_IN_PROGRESS"] = "|cFFFF8800Внесение уже выполняется. /dddeposit pause чтобы остановить.|r",
+    ["CHAT_NO_ITEMS"] = "|cFFFF0000В списке внесения нет предметов.|r",
+    ["CHAT_NO_BANK"] = "|cFFFF0000Банк сейчас не открыт.|r",
+    ["CHAT_START_MANUAL_DEPOSIT"] = "|cFF00FF00Начато ручное внесение %d стопок...|r",
+    ["CHAT_START_GUILD_DEPOSIT"] = "|cFF00FF00Начато ручное внесение в банк гильдии...|r",
+    ["CHAT_GUILD_DEPOSIT_FAILED"] = "|cFFFF0000Не удалось начать внесение в банк гильдии (очередь занята или банк закрыт).|r",
+    ["CHAT_GUILD_QUEUED"] = "|cFF00FF00В очередь поставлено %d перемещений гильдии...|r",
+    ["CHAT_ITEM_DEPOSITED"] = "|cFFE67E22Внесено|r |cFFFFFFFF%dx %s|r в %s",
+    ["CHAT_CANNOT_DEPOSIT"] = "|cFFFF0000Нельзя внести|r |cFFFFFFFF%s|r - %s",
+    ["CHAT_DELETE_FAILED_NO_ID"] = "|cFFFF0000Удаление не удалось - нет itemID|r",
+    ["CHAT_ITEM_NOT_IN_LIST"] = "|cFFFF0000Предмет не найден в списке: %s|r",
+    ["CHAT_DEPOSIT_COMPLETE"] = "|cFF00FF00Внесение завершено!|r",
+    ["CHAT_DEPOSIT_SUCCESS_COUNT"] = "|cFFFFFFFFУспешно внесено типов предметов: %d|r",
+    ["CHAT_DEPOSIT_FAILED_COUNT"] = "|cFFFF0000Не удалось внести типов предметов: %d|r",
+    ["CHAT_DEPOSIT_PAUSED"] = "|cFFFF8800Внесение приостановлено.|r",
+    ["CHAT_DEPOSIT_STOPPED"] = "|cFFFF0000Внесение остановлено.|r",
+    ["CHAT_REMOVED_FROM"] = "|cFFFF8800Удалено|r %s |cFFFFFFFFиз|r %s",
+    ["CHAT_MOVED_FROM_TO"] = "|cFF00FF00Перемещено|r %s |cFFFFFFFFиз|r %s |cFFFFFFFFв|r %s",
+    ["CHAT_ADDED_TO"] = "|cFF00FF00Добавлено|r %s |cFFFFFFFFв|r %s",
+    ["CHAT_NO_DEPOSIT_IN_PROGRESS"] = "|cFFFF8800Внесение не выполняется.|r",
+    ["CHAT_USAGE"] = "|cFFFF8800Использование: /1wdd | /1wdd deposit | /1wdd pause|stop|r",
+
+})

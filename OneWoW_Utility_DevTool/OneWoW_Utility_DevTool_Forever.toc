@@ -1,0 +1,167 @@
+## 1WData: Supported
+## AddonSites: Curse, Wago, WoWInterface
+## Interface: 16001
+## AllowLoadGameType: forever
+## ExcludeLoadGameType: classic
+## Version: R7.2612.2922
+## Title: |cFFFFD100OneWoW|r - Utility: |cFFFF0000DevTool|r
+## Notes: OneWoW Utility Addon that: provides frame inspection and addon development utilities.
+## Author: Ignored Society LLC
+
+## OptionalDeps: !BugGrabber
+## Category: OneWoW
+## Group: OneWoW
+
+## SavedVariables: OneWoW_UtilityDevTool_DB
+
+## IconTexture: Interface\AddOns\OneWoW\Media\Icons\Crests\Crests-Other\OneWoW-Crest-Gold.png
+
+## X-Website: https://onewow.net/
+## X-Category: |cFFFFD100OneWoW|r
+## X-BugGrabber-Display: OneWow
+## DefaultState: disabled
+
+# Locales
+Flavor/Forever/Load.lua
+Flavor/Forever/SelfTestMount.lua
+
+# BEGIN BUNDLED GUI
+Bundled\StandIn.lua
+Bundled\Locales\Shared\enUS.lua
+Bundled\Locales\Shared\koKR.lua
+Bundled\Locales\Shared\frFR.lua
+Bundled\Locales\Shared\deDE.lua
+Bundled\Locales\Shared\zhCN.lua
+Bundled\Locales\Shared\esES.lua
+Bundled\Locales\Shared\zhTW.lua
+Bundled\Locales\Shared\esMX.lua
+Bundled\Locales\Shared\ruRU.lua
+Bundled\Locales\Shared\ptBR.lua
+Bundled\Locales\Shared\itIT.lua
+Bundled\Locales\enUS.lua
+Bundled\Locales\koKR.lua
+Bundled\Locales\frFR.lua
+Bundled\Locales\deDE.lua
+Bundled\Locales\zhCN.lua
+Bundled\Locales\esES.lua
+Bundled\Locales\zhTW.lua
+Bundled\Locales\esMX.lua
+Bundled\Locales\ruRU.lua
+Bundled\Locales\ptBR.lua
+Bundled\Locales\itIT.lua
+Bundled\GUI\Core.lua
+Bundled\GUI\MediaFiles.lua
+Bundled\GUI\Database.lua
+Bundled\GUI\Constants.lua
+Bundled\GUI\OneWoW_GUI.lua
+Bundled\GUI\SeasonalCrestsData.lua
+Bundled\GUI\SeasonalCrests.lua
+Bundled\GUI\Buttons.lua
+Bundled\GUI\Display.lua
+Bundled\GUI\Charts.lua
+Bundled\GUI\Controls.lua
+Bundled\GUI\CharacterPicker.lua
+Bundled\GUI\EditBoxes.lua
+Bundled\GUI\Layout.lua
+Bundled\GUI\SideBarTabs.lua
+Bundled\GUI\Panels.lua
+Bundled\GUI\ItemListEditor.lua
+Bundled\GUI\Virtualizer.lua
+Bundled\GUI\Cards.lua
+Bundled\GUI\Icons.lua
+Bundled\GUI\StatusWidgets.lua
+Bundled\GUI\EntityIdField.lua
+Bundled\GUI\ReorderDrag.lua
+Bundled\GUI\KeywordHelp.lua
+Bundled\GUI\Settings.lua
+Bundled\GUI\Fonts.lua
+Bundled\GUI\Shapes.lua
+Bundled\GUI\ColorPicker.lua
+Bundled\GUI\DatabaseManager.lua
+Bundled\GUI\ReportDialog.lua
+Bundled\GUI\CatalogConfirm.lua
+Bundled\GUI\UITest.lua
+Bundled\Core\CopyPaste.lua
+# END BUNDLED GUI
+
+Locales\enUS.lua
+Locales\koKR.lua
+Locales\frFR.lua
+Locales\deDE.lua
+Locales\zhCN.lua
+Locales\esES.lua
+Locales\zhTW.lua
+Locales\esMX.lua
+Locales\ruRU.lua
+Locales\ptBR.lua
+Locales\itIT.lua
+
+# Core
+Core\Constants.lua
+Core\Database.lua
+Core\API.lua
+
+# Texture Atlas Data, Font Catalog, SoundFile Paths
+Data\Core.lua
+
+# These AllowLoadGameType lines don't work - all of them load on Mainline; loading handled in files.
+Data\AtlasInfo-wow.lua [AllowLoadGameType mainline]
+Data\AtlasInfo-wowt.lua [AllowLoadGameType mainline-test]
+
+Data\SoundFiles-wow-Init.lua [AllowLoadGameType mainline]
+Data\SoundFiles-wow-S0001.lua [AllowLoadGameType mainline]
+Data\SoundFiles-wow-S0002.lua [AllowLoadGameType mainline]
+Data\SoundFiles-wow-S0003.lua [AllowLoadGameType mainline]
+Data\SoundFiles-wowt-Init.lua [AllowLoadGameType mainline-test]
+Data\SoundFiles-wowt-S0001.lua [AllowLoadGameType mainline-test]
+Data\SoundFiles-wowt-S0002.lua [AllowLoadGameType mainline-test]
+Data\SoundFiles-wowt-S0003.lua [AllowLoadGameType mainline-test]
+
+Data\FontObjectNames.lua
+Data\LuaSyntax.lua
+
+# Modules
+Modules\FrameInspector.lua
+Modules\FrameTree.lua
+Modules\FramePicker.lua
+Modules\ErrorExport.lua
+Modules\StackColorizer.lua
+Modules\ErrorAnalyzer.lua
+Modules\ErrorLogger.lua
+Modules\ErrorFloat.lua
+Modules\EventMonitor.lua
+Modules\ColorTools.lua
+Modules\GlobalsBrowser.lua
+Modules\TextureAtlasBrowser.lua
+Modules\FontBrowserTab.lua
+Modules\SoundBrowser.lua
+Modules\MonitorTab.lua
+Modules\EditorSyntax.lua
+Modules\EditorEngine.lua
+Modules\InstallNotice.lua
+Modules\SelfTestRunner.lua
+Modules\ScreenshotTour.lua
+
+# Main UI shell (defines ns.UI, StyleContentPanel, Initialize)
+GUI\MainWindow.lua
+
+# Tab implementations (extend ns.UI)
+GUI\Tabs\FrameInspectorTab.lua
+GUI\Tabs\EventMonitorTab.lua
+GUI\Tabs\ErrorsTab.lua
+GUI\Tabs\GlobalsBrowserTab.lua
+GUI\Tabs\TextureViewerTab.lua
+GUI\Tabs\ColorToolsTab.lua
+GUI\Tabs\LayoutTab.lua
+GUI\Tabs\MonitorTab.lua
+GUI\Tabs\SettingsTab.lua
+GUI\Tabs\EditorTab.lua
+GUI\Tabs\FontBrowserTab.lua
+GUI\Tabs\SoundBrowserTab.lua
+GUI\Test\Register.lua
+GUI\Test\Catalog.lua
+GUI\Tabs\UITestTab.lua
+
+# Lifecycle root (colon hooks only)
+OneWoW_Utility_DevTool.lua
+SelfTest.lua

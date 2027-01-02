@@ -1,0 +1,663 @@
+-- Bundled copy. Skipped when OneWoW already loaded this GUI.
+if OneWoW_GUI and OneWoW_GUI._fromSuite then return end
+
+local _, ns = ...
+
+local OneWoW_GUI = OneWoW_GUI
+
+local tinsert = table.insert
+local strlower = string.lower
+local format = string.format
+
+local Constants = OneWoW_GUI.Constants
+
+---@class OneWoW_GUI_KeywordEntry
+---@field canonical string  Lowercase canonical keyword name (no leading "#").
+---@field aliases string[]  Other names for the same predicate. Excludes `canonical`. Sorted alphabetically. May be empty.
+
+---@class OneWoW_GUI_KeywordCategory
+---@field id string        Stable category key referenced by `CATEGORY_RULES`.
+---@field titleKey string? Addon locale key for the chip-group header.
+---@field blizzard string? Blizzard global name when the header is that exact term.
+
+---@class OneWoW_GUI_GrammarRow
+---@field left string      Syntax sample shown in the left column.
+---@field rightKey string  Locale key for the plain-language description.
+
+---@class OneWoW_GUI_KeywordChip : Button
+---@field label FontString          Always present; renders `#canonical`.
+---@field sub FontString?           Present only when the keyword has aliases; renders the alias list in muted text.
+---@field canonical string          Mirrors `OneWoW_GUI_KeywordEntry.canonical`.
+---@field aliasList string[]        Mirrors `OneWoW_GUI_KeywordEntry.aliases`. Empty array, never nil.
+
+---@class OneWoW_GUI_KeywordHelpButton : Button
+---@field icon Texture
+
+--- An `OneWoW_GUI:CreateEditBox`-flavored EditBox that optionally carries a
+--- `placeholderText` field. Native EditBoxes created elsewhere may not, so the
+--- field is typed optional.
+---@class OneWoW_GUI_PlaceholderEditBox : EditBox
+---@field placeholderText string?
+
+---@return table?  The `ns.PredicateEngine` instance, or nil if not yet attached.
+local function GetPE()
+    return ns.PredicateEngine
+end
+
+local function HubL()
+    return OneWoW.Locale:GetTable("OneWoW")
+end
+
+--- Category header. Blizzard globals follow the client language. Suite keys
+--- follow the addon language, including shared keys such as EXPANSION.
+---@param cat OneWoW_GUI_KeywordCategory
+---@return string
+local function CategoryTitle(cat)
+    if cat.blizzard then
+        return _G[cat.blizzard]
+    end
+    return HubL()[cat.titleKey]
+end
+
+-- Category bucketing. Any keyword whose canonical name isn't listed here
+-- falls into "Other". This keeps the help panel scannable without forcing
+-- hard categorization on the engine itself.
+---@type OneWoW_GUI_KeywordCategory[]
+local CATEGORIES = {
+    { id = "grammar", titleKey = "KW_CAT_GRAMMAR" },
+    { id = "quality", blizzard = "QUALITY" },
+    { id = "bind",    titleKey = "KW_CAT_BIND" },
+    { id = "gear",    titleKey = "KW_CAT_GEAR" },
+    { id = "weapon",  titleKey = "KW_CAT_WEAPON" },
+    { id = "armor",   blizzard = "ARMOR" },
+    { id = "slot",    titleKey = "KW_CAT_SLOT" },
+    { id = "class",   titleKey = "KW_CAT_CLASS" },
+    { id = "stat",    titleKey = "KW_CAT_STAT" },
+    { id = "socket",  titleKey = "KW_CAT_SOCKET" },
+    { id = "consum",  titleKey = "KW_CAT_CONSUM" },
+    { id = "prof",    titleKey = "KW_CAT_PROF" },
+    { id = "collect", titleKey = "KW_CAT_COLLECT" },
+    { id = "transmog",titleKey = "KW_CAT_TRANSMOG" },
+    { id = "expans",  titleKey = "EXPANSION" },
+    { id = "upgrade", titleKey = "KW_CAT_UPGRADE" },
+    { id = "state",   titleKey = "KW_CAT_STATE" },
+    { id = "context", titleKey = "KW_CAT_CONTEXT" },
+    { id = "special", blizzard = "SPECIAL" },
+    { id = "other",   blizzard = "OTHER" },
+}
+
+---@type table<string, table<string, boolean>>
+local CATEGORY_RULES = {
+    quality = { poor = true, common = true, uncommon = true, rare = true, epic = true, legendary = true, artifact = true, heirloom = true, junk = true },
+    bind    = { soulbound = true, boe = true, boa = true, bou = true, wue = true },
+    gear    = { gear = true, set = true, needsrepair = true, broken = true, cosmetic = true },
+    class   = { myclass = true, myspec = true },
+    slot    = { head = true, neck = true, shoulder = true, chest = true, robe = true, waist = true, legs = true, feet = true, wrist = true, hands = true, finger = true, trinket = true, back = true, mainhand = true, offhand = true, holdable = true, shield = true, wand = true, ranged = true, thrown = true, relic = true, shirt = true, tabard = true, bag = true, quiver = true },
+    weapon  = { weapon = true, ["1haxe"] = true, ["1hsword"] = true, ["1hmace"] = true, bow = true, gun = true, crossbow = true, dagger = true, fist = true, polearm = true, stave = true, staff = true, ["2haxe"] = true, ["2hsword"] = true, ["2hmace"] = true, ["1h"] = true, onehand = true, ["2h"] = true, twohand = true, axe = true, sword = true, mace = true, warglaive = true, fishingpole = true },
+    armor   = { cloth = true, leather = true, mail = true, plate = true, libram = true, idol = true, totem = true, sigil = true },
+    consum  = { consumable = true, potion = true, food = true, flask = true, elixir = true, bandage = true, scroll = true, vantusrune = true, utilitycurio = true, combatcurio = true, curio = true, explosive = true, knowledge = true },
+    prof    = { recipe = true, tradeskill = true, tradegoods = true, reagent = true, craftingreagent = true, crafted = true, professionequipment = true, blacksmithing = true, leatherworking = true, tailoring = true, engineering = true, enchanting = true, alchemy = true, jewelcrafting = true, inscription = true, cooking = true, fishing = true, mining = true, herbalism = true, skinning = true, archaeology = true, myprofs = true, alchemyrecipe = true, blacksmithingrecipe = true, leatherworkingrecipe = true, tailoringrecipe = true, engineeringrecipe = true, enchantingrecipe = true, jewelcraftingrecipe = true, inscriptionrecipe = true, cookingrecipe = true, fishingrecipe = true, firstaidrecipe = true, bookrecipe = true, holiday = true, mountequipment = true, contexttoken = true },
+    collect = { toy = true, mount = true, pet = true, collected = true, uncollected = true, alreadyknown = true, pethumanoid = true, petbeast = true, petdragonkin = true, petflying = true, petundead = true, petcritter = true, petmagic = true, petelemental = true, petaquatic = true, petmechanical = true, wildpet = true, petcanbattle = true, pettradeable = true, companionpet = true },
+    transmog = { transmog = true, knowntransmog = true, unknowntransmog = true, catalyst = true, catalystupgrade = true },
+    expans  = { currentexpansion = true, classic = true, vanilla = true, burningcrusade = true, tbc = true, wrath = true, wotlk = true, northrend = true, cata = true, cataclysm = true, mop = true, mistsofpandaria = true, mists = true, pandaria = true, wod = true, draenor = true, warlords = true, legion = true, bfa = true, battleforazeroth = true, shadowlands = true, sl = true, dragonflight = true, df = true, tww = true, warwithin = true, thewarwithin = true, midnight = true, lasttitan = true, titan = true },
+    upgrade = { upgrade = true, upgradeable = true, fullyupgraded = true, upgradetrack = true, currentseason = true, activeseason = true, midnights1 = true, midnightseason1 = true, midnights2 = true, midnightseason2 = true, explorer = true, adventurer = true, veteran = true, champion = true, hero = true, myth = true },
+    stat    = { intellect = true, agility = true, strength = true, stamina = true, crit = true, haste = true, mastery = true, versatility = true, speed = true, leech = true, avoidance = true },
+    socket  = { prismatic = true, metasocket = true, redsocket = true, yellowsocket = true, bluesocket = true, cogwheel = true, tinkersocket = true, dominationsocket = true, primordial = true },
+    context = { raid = true, dungeon = true, delves = true, worldquest = true, pvp = true, store = true },
+    state   = { usable = true, unusable = true, combinable = true, combineready = true, locked = true, hasloot = true, new = true, socket = true, equipped = true, refundable = true, enchanted = true, charges = true, onuse = true, onequip = true, unique = true, uniqueequipped = true, reputation = true, tradeableloot = true, openable = true, sellable = true, unsellable = true, quest = true, questitem = true, scrappable = true },
+    special = { hearthstone = true, keystone = true, tierset = true, geartoken = true, battlepay = true, wowtoken = true, housing = true, decor = true, dye = true, room = true, roomcustomization = true, exteriorcustomization = true, serviceitem = true, currency = true, recent = true },
+}
+
+--- Resolve the display category for a canonical keyword name. Falls back to
+--- `"other"` when no `CATEGORY_RULES` entry claims it.
+---@param canonical string  Lowercase keyword name (no leading "#").
+---@return string catId     One of the `id` values in `CATEGORIES`.
+local function CategorizeKeyword(canonical)
+    for catId, map in pairs(CATEGORY_RULES) do
+        if map[canonical] then return catId end
+    end
+    return "other"
+end
+
+---@type OneWoW_GUI_GrammarRow[]
+local GRAMMAR_ROWS = {
+    { left = "a and b   |   a & b",             rightKey = "KW_GRAMMAR_AND" },
+    { left = "a or b   |   a | b",              rightKey = "KW_GRAMMAR_OR" },
+    { left = "not a   |   !a",                  rightKey = "KW_GRAMMAR_NOT" },
+    { left = "(a or b) and c",                  rightKey = "KW_GRAMMAR_GROUP" },
+    { left = "#rare",                           rightKey = "KW_GRAMMAR_RARE" },
+    { left = "#soulbound or #warbound",         rightKey = "KW_GRAMMAR_BOUND" },
+    { left = "(#soulbound or #warbound) and #quest", rightKey = "KW_GRAMMAR_MIX" },
+    { left = "ilvl>=200   |   ilvl:200-300",    rightKey = "KW_GRAMMAR_ILVL" },
+    { left = "vendorprice>50g",                 rightKey = "KW_GRAMMAR_PRICE" },
+    { left = "name~sword",                      rightKey = "KW_GRAMMAR_NAME" },
+    { left = "#epic and ilvl>=600 and !#soulbound", rightKey = "KW_GRAMMAR_COMPLEX" },
+}
+
+---@type Frame?  Lazy-built shared help window. nil until `BuildKeywordFrame` runs.
+local keywordFrame
+---@type Frame?  Scroll child that hosts the per-category chip grid.
+local keywordContent
+---@type OneWoW_GUI_PlaceholderEditBox?  Edit box that receives clicked-keyword tokens, set per-`ShowKeywordHelp` call.
+local currentEditBox
+---@type string  Current filter substring, lower-cased on apply by `KeywordMatchesFilter`.
+local currentFilterText = ""
+---@type table<string, FontString>  catId -> reusable header FontString rendered above each chip group.
+local categoryHeaders = {}
+---@type OneWoW_GUI_KeywordChip[]  All keyword chips ever created, kept for re-layout on filter/resize.
+local keywordChips = {}
+
+---@type OneWoW_GUI_KeywordChip[]  User #token chips, pooled: the catalog changes
+--- while the panel is alive and a frame cannot be destroyed, so surplus chips are
+--- flagged `_unused` and hidden rather than discarded.
+local tokenChips = {}
+
+--- Append `token` to `editBox` with a single-space separator, restoring the
+--- normal text color (clearing placeholder/muted styling) and re-running any
+--- registered `OnTextChanged` handler so search results update immediately.
+--- No-op when `editBox` is nil.
+---@param editBox OneWoW_GUI_PlaceholderEditBox?  Target edit box (typically a search input). `placeholderText` is honored if present.
+---@param token string                            Text to append (e.g. `"#rare"`).
+local function AppendToEditBox(editBox, token)
+    if not editBox then
+        return
+    end
+    local text = editBox:GetText() or ""
+    local placeholder = editBox.placeholderText
+    if placeholder and text == placeholder then
+        text = ""
+    end
+    if text ~= "" and not text:match("%s$") then
+        text = text .. " "
+    end
+    text = text .. token
+    editBox:SetText(text)
+    OneWoW_GUI:BindThemeColor(editBox, "text", "TEXT_PRIMARY")
+    if editBox:HasScript("OnTextChanged") then
+        local handler = editBox:GetScript("OnTextChanged")
+        if handler then handler(editBox) end
+    end
+    editBox:SetFocus()
+    editBox:SetCursorPosition(#text)
+end
+
+--- Build the two label strings for a keyword chip.
+---@param entry OneWoW_GUI_KeywordEntry
+---@return string mainLabel   `"#" .. canonical` (e.g. `"#rare"`).
+---@return string? aliasLabel Space-separated `"#alias1 #alias2"` string, or nil when `entry.aliases` is empty.
+local function BuildChipLabel(entry)
+    if entry.aliases and #entry.aliases > 0 then
+        local aliasStr = "#" .. table.concat(entry.aliases, " #")
+        return "#" .. entry.canonical, aliasStr
+    end
+    return "#" .. entry.canonical, nil
+end
+
+--- Point an existing chip at a different keyword.
+---
+--- Split out from creation so token chips can be pooled: user tokens change
+--- while the panel is alive, and a WoW frame cannot be destroyed. Everything the
+--- scripts need is read off the chip rather than captured, so a reused chip
+--- cannot keep answering as whatever it held last.
+---@param chip OneWoW_GUI_KeywordChip
+---@param entry OneWoW_GUI_KeywordEntry
+local function ApplyChipEntry(chip, entry)
+    local mainLabel, aliasLabel = BuildChipLabel(entry)
+    chip.label:SetText(mainLabel)
+
+    if aliasLabel then
+        if not chip.sub then
+            local sub = OneWoW_GUI:CreateFS(chip, 10)
+            sub:SetPoint("LEFT", chip.label, "RIGHT", 6, 0)
+            sub:SetJustifyH("LEFT")
+            sub:SetWordWrap(true)
+            sub:SetNonSpaceWrap(true)
+            chip.sub = sub
+        end
+        chip.sub:SetText(aliasLabel)
+        OneWoW_GUI:BindThemeColor(chip.sub, "text", "TEXT_MUTED")
+        chip.sub:Show()
+    elseif chip.sub then
+        chip.sub:Hide()
+    end
+
+    chip.canonical = entry.canonical
+    chip.aliasList = entry.aliases or {}
+    chip._unused = false
+end
+
+--- Create a clickable chip Button representing a single keyword.
+---
+--- Click behavior: when `currentEditBox` is set, the chip appends `"#canonical"`
+--- to that edit box (see `AppendToEditBox`). When unset, the click is a no-op
+--- and the tooltip omits the "click to insert" hint.
+---
+--- The scripts read `canonical` and `aliasList` off the chip rather than from an
+--- upvalue, so `ApplyChipEntry` can repoint a pooled chip at a different keyword.
+---@param parent Frame
+---@param entry OneWoW_GUI_KeywordEntry
+---@return OneWoW_GUI_KeywordChip chip
+local function MakeKeywordChip(parent, entry)
+    ---@type OneWoW_GUI_KeywordChip
+    local chip = OneWoW_GUI:CreateChromeButton(parent)
+    OneWoW_GUI:BindThemeColor(chip, "bg", "BG_TERTIARY")
+    OneWoW_GUI:BindThemeColor(chip, "border", "BORDER_SUBTLE")
+
+    local label = OneWoW_GUI:CreateFS(chip, 12)
+    label:SetPoint("LEFT", chip, "LEFT", 6, 0)
+    label:SetWordWrap(true)
+    label:SetNonSpaceWrap(true)
+    OneWoW_GUI:BindThemeColor(label, "text", "TEXT_PRIMARY")
+    chip.label = label
+
+    -- Read from `self`, never from an upvalue captured at creation.
+    chip:SetScript("OnEnter", function(self)
+        OneWoW_GUI:BindThemeColor(self, "bg", "BTN_HOVER")
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText("#" .. (self.canonical or ""), 1, 1, 1)
+        local hubL = HubL()
+        if self.aliasList and #self.aliasList > 0 then
+            GameTooltip:AddLine(format(hubL["KW_HELP_ALIASES"], "#" .. table.concat(self.aliasList, " #")), 0.7, 0.7, 0.7, true)
+        end
+        if currentEditBox then
+            GameTooltip:AddLine(hubL["KW_HELP_CLICK_INSERT"], 0.5, 0.9, 0.5, true)
+        end
+        GameTooltip:Show()
+    end)
+    chip:SetScript("OnLeave", function(self)
+        OneWoW_GUI:BindThemeColor(self, "bg", "BG_TERTIARY")
+        GameTooltip:Hide()
+    end)
+    chip:SetScript("OnClick", function(self)
+        if currentEditBox then
+            AppendToEditBox(currentEditBox, "#" .. (self.canonical or ""))
+        end
+    end)
+
+    ApplyChipEntry(chip, entry)
+    return chip
+end
+
+--- Substring match against canonical name and aliases. Empty/nil filter matches
+--- everything. Comparison is case-insensitive (filter is lowered) and uses plain
+--- `string.find` (no Lua patterns).
+---@param entry { canonical: string, aliases: string[]? }
+---@param filter string?
+---@return boolean
+local function KeywordMatchesFilter(entry, filter)
+    if not filter or filter == "" then return true end
+    local lower = strlower(filter)
+    if entry.canonical:find(lower, 1, true) then return true end
+    for _, alias in ipairs(entry.aliases or {}) do
+        if alias:find(lower, 1, true) then return true end
+    end
+    return false
+end
+
+--- Rebuild the user-token chips from the catalog, reusing pooled frames.
+---
+--- Built-ins are left alone: they are engine state, they only ever grow, and
+--- rebuilding them would throw away chips for no reason. Tokens change whenever
+--- the user edits the catalog, and until Phase 8C the panel showed whatever set
+--- existed the first time it was opened.
+---
+--- A token shadowed by a built-in is skipped: it never matches, and the built-in
+--- already has a chip, so showing it would be a duplicate that behaves
+--- differently than it reads.
+local function RefreshTokenChips()
+    local content = keywordContent
+    if not content then return end
+
+    local SE = ns.SearchExpand
+    local shown = 0
+    if SE then
+        for _, entry in ipairs(SE:GetTokens()) do
+            if not SE:IsTokenShadowed(entry.name) then
+                shown = shown + 1
+                local chip = tokenChips[shown]
+                if chip then
+                    ApplyChipEntry(chip, { canonical = entry.name, aliases = {} })
+                else
+                    tokenChips[shown] = MakeKeywordChip(content,
+                        { canonical = entry.name, aliases = {} })
+                end
+            end
+        end
+    end
+
+    for i = shown + 1, #tokenChips do
+        tokenChips[i]._unused = true
+        tokenChips[i]:Hide()
+    end
+end
+
+local minChipWidth, chipInset = 60, 8
+
+---@param chip OneWoW_GUI_KeywordChip
+---@param available number
+local function FitChip(chip, available)
+    local sub = chip.sub
+    local labelWidth = math.min(math.ceil(chip.label:GetUnboundedStringWidth()),
+        sub and sub:IsShown() and math.floor(available * 0.6) or available - 12)
+    chip.label:SetWidth(labelWidth)
+    local width, height = labelWidth + 12, chip.label:GetStringHeight()
+    if sub and sub:IsShown() then
+        local subWidth = math.min(math.ceil(sub:GetUnboundedStringWidth()), available - width - 6)
+        sub:SetWidth(subWidth)
+        width = width + 6 + subWidth
+        height = math.max(height, sub:GetStringHeight())
+    end
+    chip:SetSize(math.max(minChipWidth, width), math.max(20, height + 6))
+end
+
+local function LayoutChips()
+    local content = keywordContent
+    if not content then return end
+    local width = content:GetWidth()
+    local available = width - chipInset * 2
+    if available < minChipWidth then return end
+
+    local rowY = -chipInset
+    local gapX, gapY = 6, 6
+
+    -- Group chips by category
+    local grouped = {}
+    for _, catDef in ipairs(CATEGORIES) do
+        grouped[catDef.id] = {}
+    end
+    local function Consider(chip)
+        if chip._unused then
+            chip:Hide()
+            return
+        end
+        local visible = KeywordMatchesFilter({ canonical = chip.canonical, aliases = chip.aliasList }, currentFilterText)
+        chip:SetShown(visible)
+        if visible then
+            local catId = CategorizeKeyword(chip.canonical)
+            tinsert(grouped[catId], chip)
+        end
+    end
+    for _, chip in ipairs(keywordChips) do Consider(chip) end
+    for _, chip in ipairs(tokenChips) do Consider(chip) end
+
+    for _, header in pairs(categoryHeaders) do
+        header:Hide()
+    end
+
+    for _, catDef in ipairs(CATEGORIES) do
+        if catDef.id ~= "grammar" then
+            local chipsInCat = grouped[catDef.id]
+            if chipsInCat and #chipsInCat > 0 then
+                local header = categoryHeaders[catDef.id]
+                if not header then
+                    header = OneWoW_GUI:CreateFS(content, 12)
+                    OneWoW_GUI:BindThemeColor(header, "text", "ACCENT_PRIMARY")
+                    categoryHeaders[catDef.id] = header
+                end
+                header:SetText(CategoryTitle(catDef))
+                header:ClearAllPoints()
+                header:SetPoint("TOPLEFT", content, "TOPLEFT", chipInset, rowY)
+                header:Show()
+                rowY = rowY - math.max(18, header:GetStringHeight() + 4)
+
+                local rowX, rowHeight = chipInset, 0
+                for _, chip in ipairs(chipsInCat) do
+                    chip:ClearAllPoints()
+                    FitChip(chip, available)
+                    local cw = chip:GetWidth()
+                    if rowX + cw > width - chipInset and rowHeight > 0 then
+                        rowX = chipInset
+                        rowY = rowY - (rowHeight + gapY)
+                        rowHeight = 0
+                    end
+                    chip:SetPoint("TOPLEFT", content, "TOPLEFT", rowX, rowY)
+                    rowX = rowX + cw + gapX
+                    rowHeight = math.max(rowHeight, chip:GetHeight())
+                end
+                rowY = rowY - (rowHeight + gapY + 4)
+            end
+        end
+    end
+
+    content:SetHeight(chipInset - rowY)
+end
+
+--- One dialog serves every search box. Standalone Dev Tools has no search catalog.
+---@return Frame keywordFrame  The shared, hidden-by-default help window.
+local function BuildKeywordFrame()
+    if keywordFrame then return keywordFrame end
+
+    local baseHeight, padding, gap = 520, 10, 8
+    local Relayout
+    local dialog = OneWoW_GUI:CreateDialog({
+        name = "OneWoW_GUI_KeywordHelpFrame",
+        title = HubL()["KW_HELP_WINDOW_TITLE"],
+        width = 560,
+        height = baseHeight,
+        relayout = function() Relayout() end,
+    })
+    local frame, body = dialog.frame, dialog.contentFrame
+    keywordFrame = frame
+    frame:SetFrameLevel(500)
+
+    local grammarFrame = OneWoW_GUI:CreateFrame(body, {
+        name = "OneWoW_GUI_KeywordHelpGrammar",
+        height = 1,
+        backdrop = Constants.BACKDROP_INNER_NO_INSETS,
+        bgColor = "BG_SECONDARY",
+        shadow = true,
+    })
+    grammarFrame:SetPoint("TOPLEFT", body, "TOPLEFT", padding, -padding)
+    grammarFrame:SetPoint("TOPRIGHT", body, "TOPRIGHT", -padding, -padding)
+
+    local gHeaderFS = OneWoW_GUI:CreateFS(grammarFrame, 12)
+    gHeaderFS:SetPoint("TOPLEFT", grammarFrame, "TOPLEFT", padding, -gap)
+    gHeaderFS:SetText(HubL()["KW_CAT_GRAMMAR"])
+    OneWoW_GUI:BindThemeColor(gHeaderFS, "text", "ACCENT_PRIMARY")
+
+    local grammarRows = {}
+    for _, row in ipairs(GRAMMAR_ROWS) do
+        local leftFS = OneWoW_GUI:CreateFS(grammarFrame, 10)
+        leftFS:SetJustifyH("LEFT")
+        leftFS:SetWordWrap(true)
+        leftFS:SetNonSpaceWrap(true)
+        leftFS:SetText(row.left)
+        OneWoW_GUI:BindThemeColor(leftFS, "text", "TEXT_PRIMARY")
+
+        local rightFS = OneWoW_GUI:CreateFS(grammarFrame, 10)
+        rightFS:SetJustifyH("LEFT")
+        rightFS:SetWordWrap(true)
+        rightFS:SetNonSpaceWrap(true)
+        rightFS:SetText(HubL()[row.rightKey])
+        OneWoW_GUI:BindThemeColor(rightFS, "text", "TEXT_MUTED")
+        tinsert(grammarRows, { left = leftFS, right = rightFS })
+    end
+
+    local filterBox = OneWoW_GUI:CreateEditBox(body, {
+        height = 22,
+        placeholderText = HubL()["KW_HELP_FILTER_PLACEHOLDER"],
+        onEscapePressed = function() frame:Hide() end,
+        onTextChanged = function(text)
+            currentFilterText = text or ""
+            LayoutChips()
+        end,
+    })
+    filterBox:SetPoint("TOPLEFT", grammarFrame, "BOTTOMLEFT", 0, -gap)
+    filterBox:SetPoint("TOPRIGHT", grammarFrame, "BOTTOMRIGHT", 0, -gap)
+
+    local footer = OneWoW_GUI:CreateFS(body, 10)
+    footer:SetPoint("BOTTOMLEFT", body, "BOTTOMLEFT", padding, padding)
+    footer:SetPoint("BOTTOMRIGHT", body, "BOTTOMRIGHT", -padding, padding)
+    footer:SetJustifyH("LEFT")
+    footer:SetWordWrap(true)
+    footer:SetText(HubL()["KW_HELP_FOOTER"])
+    OneWoW_GUI:BindThemeColor(footer, "text", "TEXT_MUTED")
+
+    local scroll, content = OneWoW_GUI:CreateScrollFrame(body, { name = "OneWoW_GUI_KeywordHelpScroll" })
+    scroll:ClearAllPoints()
+    scroll:SetPoint("TOPLEFT", filterBox, "BOTTOMLEFT", 0, -gap)
+    scroll:SetPoint("BOTTOMRIGHT", footer, "TOPRIGHT", 0, gap)
+    keywordContent = content
+
+    -- Keep a usable chip viewport even when both grammar columns wrap.
+    local function FitWindow()
+        local fixed = dialog.titleBar:GetHeight() + 2 + padding * 2 + gap * 3
+            + grammarFrame:GetHeight() + filterBox:GetHeight() + footer:GetStringHeight()
+        frame:SetHeight(math.max(baseHeight, fixed + 140))
+        OneWoW_GUI:RefreshWindowFit(frame)
+    end
+
+    Relayout = function()
+        local columnSpace = grammarFrame:GetWidth() - padding * 2 - gap
+        if columnSpace <= 0 then return end
+        local leftWidth = math.floor(columnSpace * 0.45)
+        local y = gap + gHeaderFS:GetStringHeight() + 4
+        for _, row in ipairs(grammarRows) do
+            row.left:ClearAllPoints()
+            row.left:SetPoint("TOPLEFT", grammarFrame, "TOPLEFT", padding, -y)
+            row.left:SetWidth(leftWidth)
+            row.right:ClearAllPoints()
+            row.right:SetPoint("TOPLEFT", row.left, "TOPRIGHT", gap, 0)
+            row.right:SetWidth(columnSpace - leftWidth)
+            y = y + math.max(14, row.left:GetStringHeight(), row.right:GetStringHeight()) + 4
+        end
+        grammarFrame:SetHeight(y + gap)
+        FitWindow()
+        LayoutChips()
+    end
+
+    -- Built-ins are engine state and only ever grow, so they are built once.
+    local PE = GetPE()
+    if PE and PE.GetAllKeywords then
+        for _, entry in ipairs(PE:GetAllKeywords()) do
+            tinsert(keywordChips, MakeKeywordChip(content, entry))
+        end
+    end
+
+    RefreshTokenChips()
+
+    -- The catalog is reachable only now, not at file scope: this file loads with
+    -- the GUI block, well before Services/SearchCatalog.lua.
+    local SC = ns.SearchCatalog
+    if SC then
+        SC:RegisterChangedCallback("KeywordHelpChips", function()
+            RefreshTokenChips()
+            LayoutChips()
+        end)
+    end
+
+    OneWoW_GUI:BindWindowFit(frame)
+    dialog.titleBar:HookScript("OnSizeChanged", FitWindow)
+    scroll:HookScript("OnSizeChanged", LayoutChips)
+    frame:HookScript("OnShow", Relayout)
+    frame:HookScript("OnHide", function() currentEditBox = nil end)
+
+    return frame
+end
+
+--- Open the shared keyword help panel and (optionally) wire its chips to an
+--- edit box. The panel is built lazily on first call and reused thereafter.
+---
+--- The `editBox` binding is global to the panel for the duration it is open:
+--- calling `ShowKeywordHelp` again replaces the previously bound box. Pass nil
+--- to display the panel in read-only mode (chips become non-inserting).
+---@param editBox OneWoW_GUI_PlaceholderEditBox?  Optional edit box that receives `#keyword` tokens on chip click. Any standard `EditBox` is accepted; the optional `placeholderText` field is honored if present.
+function OneWoW_GUI:ShowKeywordHelp(editBox)
+    local frame = BuildKeywordFrame()
+    currentEditBox = editBox
+    frame:Show()
+    frame:Raise()
+end
+
+--- Hide the shared keyword help panel if it has been built. No-op otherwise.
+function OneWoW_GUI:HideKeywordHelp()
+    if keywordFrame then keywordFrame:Hide() end
+end
+
+---@class OneWoW_GUI_KeywordHelpButtonOptions
+---@field editBox OneWoW_GUI_PlaceholderEditBox?  Edit box that chip clicks should target while the panel is open. Optional.
+---@field size number?                            Square pixel size of the button. Defaults to 20.
+---@field tooltipTitle string?                    Tooltip header text. Defaults to `"Search Help"`.
+---@field tooltipDesc string?                     Tooltip body text. Defaults to a generic search-syntax hint.
+
+--- Create a search-help button that opens the shared keyword help panel.
+---
+--- The mark is the suite question icon. The button styles itself from the
+--- active OneWoW_GUI theme (BG_TERTIARY + BORDER_SUBTLE, with a BTN_HOVER swap
+--- on mouseover) and is parented but not positioned — callers must `SetPoint`
+--- it themselves.
+---@param parent Frame
+---@param options OneWoW_GUI_KeywordHelpButtonOptions?
+---@return OneWoW_GUI_KeywordHelpButton
+function OneWoW_GUI:CreateKeywordHelpButton(parent, options)
+    options = options or {}
+    local size = options.size or 20
+    local editBoxTarget = options.editBox
+    local hubL = HubL()
+    local title = options.tooltipTitle or hubL["KW_HELP_BUTTON_TITLE"]
+    local desc = options.tooltipDesc or hubL["KW_HELP_BUTTON_DESC"]
+
+    ---@type OneWoW_GUI_KeywordHelpButton
+    local btn = OneWoW_GUI:CreateChromeButton(parent, { width = size, height = size })
+    OneWoW_GUI:BindThemeColor(btn, "bg", "BG_TERTIARY")
+    OneWoW_GUI:BindThemeColor(btn, "border", "BORDER_SUBTLE")
+
+    local glyph = size - 6
+    if glyph < 10 then
+        glyph = size
+    end
+    local icon = btn:CreateTexture(nil, "ARTWORK")
+    icon:SetSize(glyph, glyph)
+    icon:SetPoint("CENTER", btn, "CENTER", 0, 0)
+    icon:SetTexture(Constants.MEDIA_BASE .. "Icons\\_1wUsed\\help.png")
+    OneWoW_GUI:BindThemeColor(icon, "vertex", "ACCENT_PRIMARY")
+    btn.icon = icon
+
+    btn:SetScript("OnEnter", function(myself)
+        OneWoW_GUI:BindThemeColor(myself, "bg", "BTN_HOVER")
+        GameTooltip:SetOwner(myself, "ANCHOR_RIGHT")
+        GameTooltip:SetText(title, 1, 1, 1)
+        GameTooltip:AddLine(desc, 0.8, 0.8, 0.8, true)
+        GameTooltip:Show()
+    end)
+    btn:SetScript("OnLeave", function(myself)
+        OneWoW_GUI:BindThemeColor(myself, "bg", "BG_TERTIARY")
+        GameTooltip:Hide()
+    end)
+    btn:SetScript("OnClick", function()
+        OneWoW_GUI:ShowKeywordHelp(editBoxTarget)
+    end)
+
+    return btn
+end
+
+---@class OneWoW_GUI_SearchTooltipOptions
+---@field tooltipTitle string? Tooltip header text. Defaults to `"Search"`.
+---@field tooltipDesc string?  Tooltip body text. Defaults to a generic search-syntax hint.
+
+--- Attach a standard search-help tooltip (no button) to an existing edit box.
+---
+--- Existing `OnEnter` / `OnLeave` handlers are preserved: the previous handler
+--- runs first, then the tooltip is shown/hidden. No-op when `editBox` is nil.
+---@param editBox EditBox?
+---@param options OneWoW_GUI_SearchTooltipOptions?
+function OneWoW_GUI:AttachSearchTooltip(editBox, options)
+    if not editBox then return end
+    options = options or {}
+    local hubL = HubL()
+    local title = options.tooltipTitle or SEARCH
+    local desc  = options.tooltipDesc or hubL["KW_HELP_SEARCH_DESC"]
+    local prevEnter = editBox:GetScript("OnEnter")
+    local prevLeave = editBox:GetScript("OnLeave")
+    editBox:SetScript("OnEnter", function(myself, ...)
+        if prevEnter then prevEnter(myself, ...) end
+        GameTooltip:SetOwner(myself, "ANCHOR_TOPRIGHT")
+        GameTooltip:SetText(title, 1, 1, 1)
+        GameTooltip:AddLine(desc, 0.8, 0.8, 0.8, true)
+        GameTooltip:Show()
+    end)
+    editBox:SetScript("OnLeave", function(myself, ...)
+        if prevLeave then prevLeave(myself, ...) end
+        GameTooltip:Hide()
+    end)
+end

@@ -1,0 +1,24 @@
+# OneWoW AltTracker: Character
+
+**Companion data store for [OneWoW_AltTracker](../OneWoW_AltTracker/README.md).** Collects character profile and equipment snapshots across your account. No standalone UI — data appears in AltTracker and other suite addons when enabled.
+
+## Installation
+
+Install alongside **OneWoW**, **OneWoW_AltTracker**, and the other OneWoW_AltTracker_* companion addons. Enable all load units via OneWoW → Manage Features.
+
+## Requirements
+
+- **OneWoW** — Core hub (required)
+- **OneWoW_AltTracker** — Parent module (required)
+
+## OneWoW Suite
+
+Part of the [OneWoW Suite](../README.md). See the suite README for the full addon catalog and install guide.
+
+---
+
+**Author:** Ignored Society LLC
+
+**Website:** https://onewow.net/
+
+**License:** See [LICENSE.md](LICENSE.md). Copyright (c) 2024 Ignored Society LLC. All rights reserved.

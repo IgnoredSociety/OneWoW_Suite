@@ -1,0 +1,65 @@
+## 1WData: Supported
+## AddonSites: Curse, Wago, WoWInterface
+## Interface: 16001
+## AllowLoadGameType: forever
+## ExcludeLoadGameType: classic
+## Version: R7.2612.2922
+## Title: |cFFFFD100OneWoW|r - |cFF00FF00Shopping List|r
+## Notes: OneWoW Addon that: manages your shopping lists and crafting materials.
+## Author: Ignored Society LLC
+
+## RequiredDeps: OneWoW
+## LoadOnDemand: 1
+## Category: OneWoW
+## Group: OneWoW
+
+## SavedVariables: OneWoW_ShoppingList_DB
+
+## IconTexture: Interface\AddOns\OneWoW\Media\Icons\Crests\Crests-Other\OneWoW-Crest-Gold.png
+
+## X-Website: https://onewow.net/
+## X-Category: |cFFFFD100OneWoW|r
+## X-BugGrabber-Display: OneWow
+
+# Core
+Flavor/Forever/Load.lua
+Core\Constants.lua
+
+# Locales
+Locales\LocaleManager.lua
+Locales\enUS.lua
+Locales\koKR.lua
+Locales\frFR.lua
+Locales\deDE.lua
+Locales\zhCN.lua
+Locales\esES.lua
+Locales\zhTW.lua
+Locales\esMX.lua
+Locales\ruRU.lua
+Locales\ptBR.lua
+Locales\itIT.lua
+
+# Core (continued)
+Core\Database.lua
+Core\API.lua
+Search.lua
+
+# Modules
+Modules\ShoppingList.lua
+Modules\DataAccess.lua
+Modules\FarmList.lua
+Modules\Alerts.lua
+Modules\Tooltips.lua
+Modules\BagButton.lua
+Modules\ProfessionUI.lua
+Modules\OrdersUI.lua
+Modules\CatalogIntegration.lua
+
+# GUI
+GUI\MainWindow.lua
+GUI\Dialogs.lua
+GUI\ui-test.lua
+
+# Main
+OneWoW_ShoppingList.lua
+SelfTest.lua

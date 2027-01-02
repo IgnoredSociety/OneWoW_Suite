@@ -1,0 +1,31 @@
+local ADDON_NAME, ns = ...
+
+ns.ModuleRegistry:Define(ADDON_NAME, {
+    id          = "coords",
+    games       = { "retail", "forever" },
+    title       = "COORDS_TITLE",
+    category    = "INTERFACE",
+    description = "COORDS_DESC",
+    version     = "1.1",
+    author      = "1W Team",
+    contact     = "support@onewow.net",
+    link        = "https://www.onewow.net",
+    toggles = {
+        { id = "show_map_id", games = { "retail", "forever" }, label = "COORDS_TOGGLE_MAPID",         description = "COORDS_TOGGLE_MAPID_DESC",         default = true  },
+        { id = "show_zone", games = { "retail", "forever" }, label = "COORDS_TOGGLE_ZONE",          description = "COORDS_TOGGLE_ZONE_DESC",          default = false },
+        { id = "show_subzone", games = { "retail", "forever" }, label = "COORDS_TOGGLE_SUBZONE",       description = "COORDS_TOGGLE_SUBZONE_DESC",       default = false },
+        { id = "show_facing", games = { "retail", "forever" }, label = "COORDS_TOGGLE_FACING",        description = "COORDS_TOGGLE_FACING_DESC",        default = false },
+        { id = "show_speed", games = { "retail", "forever" }, label = "COORDS_TOGGLE_SPEED",         description = "COORDS_TOGGLE_SPEED_DESC",         default = false },
+        { id = "hide_in_instance", games = { "retail", "forever" }, label = "COORDS_TOGGLE_HIDE_INSTANCE", description = "COORDS_TOGGLE_HIDE_INSTANCE_DESC", default = true  },
+    },
+    preview     = true,
+    defaultEnabled = true,
+    _frame     = nil,
+    _texts     = nil,
+    _ticker    = nil,
+    _eventFrame = nil,
+    _cache     = nil,
+    _hidden    = false,
+    _inCombat  = false,
+    _layout    = nil,
+})

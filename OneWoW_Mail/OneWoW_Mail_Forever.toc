@@ -1,0 +1,72 @@
+## 1WData: Supported
+## AddonSites: Curse, Wago, WoWInterface
+## Interface: 16001
+## AllowLoadGameType: forever
+## ExcludeLoadGameType: classic
+## Version: R7.2612.2922
+## Title: |cFFFFD100OneWoW|r - |cFF00FF00Mail|r
+## Notes: OneWoW Addon that: replaces the mailbox with selective collect, address book, and logistics Shipments.
+## Author: Ignored Society LLC
+
+## RequiredDeps: OneWoW
+## LoadOnDemand: 1
+## Category: OneWoW
+## Group: OneWoW
+
+## SavedVariables: OneWoW_Mail_DB
+
+## IconTexture: Interface\AddOns\OneWoW\Media\Icons\Crests\Crests-Other\OneWoW-Crest-Gold.png
+
+## X-Website: https://onewow.net/
+## X-Category: |cFFFFD100OneWoW|r
+## X-BugGrabber-Display: OneWow
+
+# Locales
+Flavor/Forever/Load.lua
+Locales\LocaleManager.lua
+Locales\enUS.lua
+Locales\koKR.lua
+Locales\frFR.lua
+Locales\deDE.lua
+Locales\zhCN.lua
+Locales\esES.lua
+Locales\zhTW.lua
+Locales\esMX.lua
+Locales\ruRU.lua
+Locales\ptBR.lua
+Locales\itIT.lua
+
+# Core
+Core\Constants.lua
+Core\Database.lua
+Core\API.lua
+
+# Engine
+Engine\MailClassify.lua
+Engine\MailTrace.lua
+Engine\ItemLabel.lua
+Engine\Collect.lua
+Engine\AddressBook.lua
+Engine\NativeSend.lua
+Engine\SendResult.lua
+Engine\RunLog.lua
+Engine\SendQueue.lua
+Engine\ShipmentEvaluator.lua
+Engine\Shipments.lua
+Engine\AutoRun.lua
+
+# UI
+UI\Shell.lua
+UI\AddressSuggest.lua
+UI\Inbox.lua
+UI\Compose.lua
+UI\ShipmentItems.lua
+UI\QuickShipment.lua
+UI\Shipments.lua
+UI\Activity.lua
+UI\ui-test.lua
+
+# Main
+Search.lua
+OneWoW_Mail.lua
+SelfTest.lua

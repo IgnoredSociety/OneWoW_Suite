@@ -1,0 +1,60 @@
+## 1WData: Supported
+## AddonSites: Curse, Wago, WoWInterface
+## Interface: 120200, 120107, 120105
+## AllowLoadGameType: standard, mainline
+## ExcludeLoadGameType: classic
+## Version: R7.2612.2922
+## Title: OneWoW - Data: |cFFFFFFFFTradeskills|r
+## Notes: OneWoW Data Addon that: provides profession and recipe data for the Catalog.
+## Author: Ignored Society LLC
+
+## RequiredDeps: OneWoW, OneWoW_Catalog
+## LoadOnDemand: 1
+## Category: OneWoW
+## Group: OneWoW_Catalog
+
+## SavedVariables: OneWoW_CatDB_TradeSkillDB_DB
+
+## IconTexture: Interface\AddOns\OneWoW\Media\Icons\Crests\Crests-Other\OneWoW-Crest-Gold.png
+
+## X-Website: https://onewow.net/
+## X-Category: |cFFFFD100OneWoW|r
+## X-BugGrabber-Display: OneWow
+
+# Locales
+Locales\enUS.lua
+Locales\koKR.lua
+Locales\frFR.lua
+Locales\deDE.lua
+Locales\zhCN.lua
+Locales\esES.lua
+Locales\zhTW.lua
+Locales\esMX.lua
+Locales\ruRU.lua
+Locales\ptBR.lua
+Locales\itIT.lua
+
+# Core
+Core\Database.lua
+Core\DataLoader.lua
+Core\API.lua
+Core\Core.lua
+
+# Data
+Data\Tradeskills_Alchemy.lua
+Data\Tradeskills_Blacksmithing.lua
+Data\Tradeskills_Cooking.lua
+Data\Tradeskills_Enchanting.lua
+Data\Tradeskills_Engineering.lua
+Data\Tradeskills_Fishing.lua
+Data\Tradeskills_Herbalism.lua
+Data\Tradeskills_HousingDyes.lua
+Data\Tradeskills_Inscription.lua
+Data\Tradeskills_Jewelcrafting.lua
+Data\Tradeskills_Leatherworking.lua
+Data\Tradeskills_Mining.lua
+Data\Tradeskills_Skinning.lua
+Data\Tradeskills_Tailoring.lua
+
+# Main
+OneWoW_CatDB_TradeSkillDB.lua

@@ -1,0 +1,108 @@
+# OneWoW - Bags
+
+**One bag window for backpack, bags, and reagent bag, with categories and search. Use it in place of the default bags, or keep both.**
+
+---
+
+## Features
+
+### Unified Bag Interface
+- Single window shows all your bags at once
+- See your backpack, individual bags, and reagent bag together
+- Color-coded by item rarity (common, uncommon, rare, epic, legendary)
+- Resize and customize the layout to fit your screen
+
+### Multiple View Modes
+- **List View** - Simple list format, easy to scan
+- **Category View** - Items grouped by type (consumables, gear, crafting materials, etc.)
+- **Bag View** - See items organized by which bag they're in
+
+### Smart Categorization
+- Items automatically sorted by type (equipment, consumables, reagents, trade goods, tradeskill items, recipes, gems, quest items, cosmetics, toys, pets/mounts, keys, junk, other)
+- Custom categories - create your own groups for special items
+- Drag-and-drop items into custom categories
+- Add items by ID to your custom categories
+
+### Search & Filter
+- Search items by name
+- Filter by which bag you're looking in
+- Optional header expansion filter (one or more expansions)
+- Quick access to specific item types
+- Shows free slot count
+
+### Tracking & Monitoring
+- Track specific currencies or items
+- See how much you have at a glance
+- Rarity color indicators on items
+- Highlight new items that came into your bags
+
+### Customization Options
+- Adjust icon size (small, medium, large, extra large)
+- Adjust number of columns
+- Scale bags, personal bank, warband bank, and guild bank independently
+- Suite color themes (via **OneWoW** settings)
+
+### Convenience Features
+- Auto-open when you visit vendors
+- Auto-close when you leave a vendor
+- Lock window position to prevent accidental movement
+- Show bags bar for quick switching
+- Integrate with Shopping List to track what you need
+- Choose Full replacement, Explorer only, or Custom from Bags settings → Usage
+- Open Explorer to browse saved bags, personal bank, warband bank, and guild banks
+
+### Settings & Organization
+- Sort by priority or alphabetically
+- Rarity color intensity adjustment
+- Recent items tracking (highlights items picked up recently)
+- Customizable highlight duration
+
+---
+
+## Installation
+
+Copy the folders into the AddOns folder for the game you play:
+- Retail: `World of Warcraft\_retail_\Interface\AddOns\`
+- WoW Forever: `World of Warcraft\_forever_\Interface\AddOns\`
+
+The game loads the matching TOC automatically.
+
+1. Extract the `OneWoW_Bags` folder into that AddOns folder
+2. Extract the `OneWoW` folder (required dependency) to the same directory
+3. Restart World of Warcraft or type `/reload` in-game
+4. Type `/1wbags` to open the addon
+
+## Requirements
+
+- **OneWoW** — Core hub addon (required; includes the shared UI toolkit)
+
+## Documentation
+
+Player wiki: [Bags](https://github.com/IgnoredSociety/OneWoW_Suite/wiki/Bags) · [Bags Search Syntax](https://github.com/IgnoredSociety/OneWoW_Suite/wiki/Bags-Search-Syntax)
+
+## Slash Commands
+
+- `/1wbags` — Open Bags
+- `/1wbags explore` — Open Explorer for saved bags and banks
+
+## Localization
+
+Supports all 11 suite locales.
+
+## Support
+
+**Website:** https://onewow.net/
+
+**Report issues:** Through Discord community or our website
+
+## OneWoW Suite
+
+Part of the [OneWoW Suite](../README.md). See the suite README for the full addon catalog and install guide.
+
+---
+
+**Author:** Ignored Society LLC
+
+**Website:** https://onewow.net/
+
+**License:** See [LICENSE.md](LICENSE.md). Copyright (c) 2024 Ignored Society LLC. All rights reserved.

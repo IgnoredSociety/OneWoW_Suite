@@ -1,0 +1,70 @@
+## 1WData: Supported
+## AddonSites: Curse, Wago, WoWInterface
+## Interface: 16001
+## AllowLoadGameType: forever
+## ExcludeLoadGameType: classic
+## Version: R7.2612.2922
+## Title: OneWoW - Data: |cFFFFFFFFTradeskills|r
+## Notes: OneWoW Data Addon that: provides profession and recipe data for the Catalog.
+## Author: Ignored Society LLC
+
+## RequiredDeps: OneWoW, OneWoW_Catalog
+## LoadOnDemand: 1
+## Category: OneWoW
+## Group: OneWoW_Catalog
+
+## SavedVariables: OneWoW_CatDB_TradeSkillDB_DB
+
+## IconTexture: Interface\AddOns\OneWoW\Media\Icons\Crests\Crests-Other\OneWoW-Crest-Gold.png
+
+## X-Website: https://onewow.net/
+## X-Category: |cFFFFD100OneWoW|r
+## X-BugGrabber-Display: OneWow
+
+# Locales
+Locales\enUS.lua
+Locales\koKR.lua
+Locales\frFR.lua
+Locales\deDE.lua
+Locales\zhCN.lua
+Locales\esES.lua
+Locales\zhTW.lua
+Locales\esMX.lua
+Locales\ruRU.lua
+Locales\ptBR.lua
+Locales\itIT.lua
+
+# Core
+Core\Database.lua
+Core\DataLoader.lua
+Core\API.lua
+Core\Core.lua
+
+# Data
+Data_Forever\Tradeskills_Alchemy.lua
+Data_Forever\Tradeskills_Blacksmithing.lua
+Data_Forever\Tradeskills_Cooking.lua
+Data_Forever\Tradeskills_Enchanting.lua
+Data_Forever\Tradeskills_Engineering.lua
+Data_Forever\Tradeskills_Fishing.lua
+Data_Forever\Tradeskills_Herbalism.lua
+Data_Forever\Tradeskills_Leatherworking.lua
+Data_Forever\Tradeskills_Mining.lua
+Data_Forever\Tradeskills_Skinning.lua
+Data_Forever\Tradeskills_Tailoring.lua
+
+# Main
+OneWoW_CatDB_TradeSkillDB.lua
+Data_Forever\Tradeskills_Alchemy_Forever.lua
+Data_Forever\Tradeskills_Blacksmithing_Forever.lua
+Data_Forever\Tradeskills_Cooking_Forever.lua
+Data_Forever\Tradeskills_Enchanting_Forever.lua
+Data_Forever\Tradeskills_Engineering_Forever.lua
+Data_Forever\Tradeskills_FirstAid.lua
+Data_Forever\Tradeskills_FirstAid_Forever.lua
+Data_Forever\Tradeskills_Fishing_Forever.lua
+Data_Forever\Tradeskills_Herbalism_Forever.lua
+Data_Forever\Tradeskills_Leatherworking_Forever.lua
+Data_Forever\Tradeskills_Mining_Forever.lua
+Data_Forever\Tradeskills_Skinning_Forever.lua
+Data_Forever\Tradeskills_Tailoring_Forever.lua

@@ -1,0 +1,19 @@
+local ADDON_NAME, ns = ...
+
+ns.ModuleRegistry:Define(ADDON_NAME, {
+    id          = "declineduel",
+    games       = { "retail", "forever" },
+    title       = "DECLINEDUEL_TITLE",
+    category    = "SOCIAL",
+    description = "DECLINEDUEL_DESC",
+    version     = "1.0",
+    author      = "1W Team",
+    contact     = "support@onewow.net",
+    link        = "https://www.onewow.net",
+    toggles = {
+        { id = "pet_duels", games = { "retail", "forever" }, label = "DECLINEDUEL_TOGGLE_PET", description = "DECLINEDUEL_TOGGLE_PET_DESC", default = true },
+    },
+    preview = false,
+    defaultEnabled = false,
+    _frame = nil,
+})

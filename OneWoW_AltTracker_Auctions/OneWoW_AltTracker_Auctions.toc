@@ -1,0 +1,54 @@
+## 1WData: Supported
+## AddonSites: Curse, Wago, WoWInterface
+## Interface: 120200, 120107, 120105
+## AllowLoadGameType: standard, mainline
+## ExcludeLoadGameType: classic
+## Version: R7.2612.2922
+## Title: OneWoW - Data: |cFFFFFFFFAuctions|r
+## Notes: OneWoW Data Addon that: tracks auction house data including active auctions and bids for all your characters.
+## Author: Ignored Society LLC
+
+## RequiredDeps: OneWoW, OneWoW_AltTracker
+## LoadOnDemand: 1
+## Category: OneWoW
+## Group: OneWoW_AltTracker
+
+## SavedVariables: OneWoW_AltTracker_Auctions_DB, OneWoW_AHPrices
+
+## IconTexture: Interface\AddOns\OneWoW\Media\Icons\Crests\Crests-Other\OneWoW-Crest-Gold.png
+
+## X-Website: https://onewow.net/
+## X-Category: |cFFFFD100OneWoW|r
+## X-BugGrabber-Display: OneWow
+
+# Localization
+Flavor/Retail/Load.lua
+Locales\enUS.lua
+Locales\koKR.lua
+Locales\frFR.lua
+Locales\deDE.lua
+Locales\zhCN.lua
+Locales\esES.lua
+Locales\zhTW.lua
+Locales\esMX.lua
+Locales\ruRU.lua
+Locales\ptBR.lua
+Locales\itIT.lua
+
+# Core
+Core\Database.lua
+Core\AHPriceCache.lua
+Core\AHScanCoordinator.lua
+Core\API.lua
+Core\Core.lua
+
+# Data Collection Modules
+Modules\AHReplicateScanner.lua
+Modules\AHTargetedScanner.lua
+Modules\ActiveAuctions.lua
+Modules\ActiveBids.lua
+Modules\DataManager.lua
+
+# Main Addon File
+OneWoW_AltTracker_Auctions.lua
+SelfTest.lua

@@ -1,0 +1,23 @@
+local _, ns = ...
+local M = ns.ModuleRegistry:Current()
+if not M then return end
+
+OneWoW.Locale:Register(M._scope, "esES", {
+
+    ["PROFPANEL_TITLE"] = "Panel de profesiones",
+    ["PROFPANEL_DESC"] = "Muestra un panel complementario junto a la ventana de profesión con desgloses de habilidad por expansión, recuentos de recetas y seguimiento de primera fabricación.",
+    ["PROFPANEL_AUTO_SHOW"] = "Mostrar panel automáticamente",
+    ["PROFPANEL_STATS_TITLE"] = "Panel de profesiones",
+    ["PROFPANEL_NO_EXPANSION_DATA"] = "No hay datos de expansión disponibles.\nAbre una profesión para escanear.",
+    ["PROFPANEL_NO_ALT_DATA"] = "No se encontraron otros alters con esta profesión",
+    ["PROFPANEL_OTHER_ALTS"] = "Otros alters con esta profesión",
+    ["PROFPANEL_LAST_SCANNED"] = "Último escaneo: %s",
+
+    ["PROFPANEL_TOTAL"] = "Total:",
+    ["PROFPANEL_KNOWN"] = "Conocidas:",
+    ["PROFPANEL_MISSING"] = "Faltan:",
+    ["PROFPANEL_FIRST_CRAFT"] = "Primera fabricación:",
+    ["PROFPANEL_AND_MORE"] = "... y %d mas",
+    ["PROFPANEL_SKILL"] = "Habilidad: %d/%d",
+
+})

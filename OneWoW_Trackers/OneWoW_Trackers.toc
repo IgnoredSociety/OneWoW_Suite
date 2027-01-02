@@ -1,0 +1,76 @@
+## 1WData: Supported
+## AddonSites: Curse, Wago, WoWInterface
+## Interface: 120200, 120107, 120105
+## AllowLoadGameType: standard, mainline
+## ExcludeLoadGameType: classic
+## Version: R7.2612.2922
+## Title: |cFFFFD100OneWoW|r - |cFF00FF00Trackers|r
+## Notes: OneWoW Addon that: provides tracker lists, guides, dailies, weeklies, and todo tracking.
+## Author: Ignored Society LLC
+
+## RequiredDeps: OneWoW
+## OptionalDeps: TradeSkillMaster, Auctionator
+## LoadOnDemand: 1
+## Category: OneWoW
+## Group: OneWoW
+
+## SavedVariables: OneWoW_Trackers_DB
+## SavedVariablesPerCharacter: OneWoW_Trackers_CharDB
+
+## IconTexture: Interface\AddOns\OneWoW\Media\Icons\Crests\Crests-Other\OneWoW-Crest-Gold.png
+
+## X-Website: https://onewow.net/
+## X-Category: |cFFFFD100OneWoW|r
+## X-BugGrabber-Display: OneWow
+
+# Constants
+Flavor/Retail/Load.lua
+Core\Constants.lua
+
+# Locales
+Locales\enUS.lua
+Locales\koKR.lua
+Locales\frFR.lua
+Locales\deDE.lua
+Locales\zhCN.lua
+Locales\esES.lua
+Locales\zhTW.lua
+Locales\esMX.lua
+Locales\ruRU.lua
+Locales\ptBR.lua
+Locales\itIT.lua
+
+# Core
+Core\Database.lua
+Core\API.lua
+Search.lua
+Core\TrackerData.lua
+Core\TrackerTypeSchema.lua
+Core\Resets.lua
+ImportExport\Serialize.lua
+ImportExport\Markup.lua
+Core\Evaluators\Registry.lua
+Core\Evaluators\Quest.lua
+Core\Evaluators\Currency.lua
+Core\Evaluators\Collection.lua
+Core\Evaluators\Profession.lua
+Core\Evaluators\Vault.lua
+Core\Evaluators\Character.lua
+Core\Evaluators\Location.lua
+Core\Encounter.lua
+Core\TrackerEngine.lua
+Core\TrackerPresets.lua
+Core\TrackerMap.lua
+
+# Main
+OneWoW_Trackers.lua
+
+# UI
+UI\t-tracker.lua
+UI\ui-tracker-editor.lua
+UI\ui-tracker-pinned.lua
+UI\t-settings.lua
+UI\ui-tracker-map.lua
+UI\ui-tracker-farmvalue.lua
+UI\ui-test.lua
+SelfTest.lua

@@ -1,0 +1,23 @@
+local _, ns = ...
+local M = ns.ModuleRegistry:Current()
+if not M then return end
+
+OneWoW.Locale:Register(M._scope, "ruRU", {
+
+    ["PROFPANEL_TITLE"] = "Панель профессий",
+    ["PROFPANEL_DESC"] = "Показывает вспомогательную панель рядом с окном профессии с разбивкой навыков по дополнениям, количеством рецептов и отслеживанием первого создания.",
+    ["PROFPANEL_AUTO_SHOW"] = "Автопоказ панели",
+    ["PROFPANEL_STATS_TITLE"] = "Панель профессий",
+    ["PROFPANEL_NO_EXPANSION_DATA"] = "Нет данных по дополнениям.\nОткройте профессию для сканирования.",
+    ["PROFPANEL_NO_ALT_DATA"] = "Других персонажей с этой профессией не найдено",
+    ["PROFPANEL_OTHER_ALTS"] = "Другие персонажи с этой профессией",
+    ["PROFPANEL_LAST_SCANNED"] = "Последнее сканирование: %s",
+
+    ["PROFPANEL_TOTAL"] = "Всего:",
+    ["PROFPANEL_KNOWN"] = "Известно:",
+    ["PROFPANEL_MISSING"] = "Нет:",
+    ["PROFPANEL_FIRST_CRAFT"] = "Первое создание:",
+    ["PROFPANEL_AND_MORE"] = "... и ещё %d",
+    ["PROFPANEL_SKILL"] = "Навык: %d/%d",
+
+})

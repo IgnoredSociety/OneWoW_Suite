@@ -1,0 +1,104 @@
+local _, ns = ...
+local M = ns.ModuleRegistry:Current()
+if not M then return end
+
+OneWoW.Locale:Register(M._scope, "frFR", {
+
+    ["MMBTNS_TITLE"] = "Collecteur d'addons de minicarte",
+    ["MMBTNS_DESC"] = "Rassemble les boutons d'addons de la minicarte dans un seul conteneur thématisé. Utilise l'icône de marque OneWoW et prend en charge la disposition en grille, la fermeture automatique et une rangée de lancement rapide OneWoW améliorée.",
+
+    ["MMBTNS_TOOLTIP_LINE1"] = "|cFFFFD100OneWoW|r Collecteur d'addons",
+    ["MMBTNS_TOOLTIP_BUTTONS"] = "%d bouton(s) rassemblé(s)",
+    ["MMBTNS_TOOLTIP_HINT"] = "Clic gauche pour ouvrir OneWoW",
+    ["MMBTNS_TOOLTIP_HINT_FAN"] = "Survoler pour ouvrir",
+    ["MMBTNS_TOOLTIP_HINT_RIGHT"] = "Clic droit pour les add-ons",
+    ["MMBTNS_TOOLTIP_DRAG"] = "Maintenir le clic gauche pour déplacer",
+
+    ["MMBTNS_CLOSE_MODE"] = "Comportement de fermeture",
+    ["MMBTNS_STAY_OPEN"] = "Rester ouvert",
+    ["MMBTNS_AUTO_CLOSE"] = "Fermeture automatique",
+    ["MMBTNS_AUTO_CLOSE_DELAY"] = "Délai de fermeture automatique (secondes)",
+
+    ["MMBTNS_ENHANCED_MENU"] = "Menu OneWoW amélioré",
+    ["MMBTNS_ENHANCED_MENU_DESC"] = "Ajoute une rangée supérieure d'icônes de lancement rapide OneWoW. Choisissez ci-dessous celles à afficher.",
+    ["MMBTNS_ENHANCED_EXTRAS_DESC"] = "Toutes les icônes OneWoW sont listées. Décochez celles que vous ne voulez pas sur cette rangée. Une icône n'apparaît que lorsque son addon est chargé.",
+
+    ["MMBTNS_MAX_COLUMNS"] = "Colonnes max.",
+    ["MMBTNS_MAX_ROWS"] = "Lignes max.",
+    ["MMBTNS_MAX_ROWS_DESC"] = "0 = illimité. Ne peut pas être 1x1 s'il existe plusieurs boutons.",
+    ["MMBTNS_BUTTON_SCALE"] = "Échelle des icônes rassemblées",
+    ["MMBTNS_BUTTON_SPACING"] = "Espacement des boutons",
+
+    ["MMBTNS_LOCK_POSITION"] = "Verrouiller la position",
+    ["MMBTNS_GROW_LEFT"] = "Gauche",
+    ["MMBTNS_GROW_RIGHT"] = "Droite",
+
+    ["MMBTNS_SHOW_HUB_MINIMAP"] = "Afficher le bouton de minicarte OneWoW",
+    ["MMBTNS_SHOW_HUB_MINIMAP_DESC"] = "Garde le bouton de minicarte OneWoW tant que le collecteur est actif. Decoche pour ne laisser que l'icone du collecteur.",
+    ["MMBTNS_ALSO_SHOW_ON_MINIMAP"] = "Afficher aussi sur la minicarte",
+    ["MMBTNS_ALSO_SHOW_ON_MINIMAP_DESC"] = "Conserve les boutons d'addons rassembles aussi sur la minicarte, comme copies cliquables au bord de la minicarte.",
+    ["MMBTNS_SHOW_TOOLTIPS"] = "Afficher les infobulles",
+    ["MMBTNS_SHOW_TOOLTIPS_DESC"] = "Affiche les infobulles d'origine des addons en survolant les boutons dans le conteneur.",
+
+    ["MMBTNS_ICONS_HEADER"] = "Icônes de minicarte",
+    ["MMBTNS_ICONS_DESC"] = "Chaque icône de minicarte détectée est listée ci-dessous. Choisissez où chacune réside : Collecteur = dans le panneau OneWoW, Carte = de retour sur la minicarte, Masquer = entièrement retirée de la vue. Le X retire une entrée obsolète (activé uniquement lorsque l'addon propriétaire est désactivé). Votre choix est mémorisé d'un rechargement à l'autre et lors des cycles d'activation/désactivation d'addons.",
+    ["MMBTNS_ICONS_EMPTY"] = "Aucune icône de minicarte détectée pour l'instant. Ouvrez le collecteur une fois pour qu'il puisse analyser, puis rouvrez les paramètres.",
+    ["MMBTNS_ICONS_MINI"] = "Collecteur",
+    ["MMBTNS_ICONS_MAP"] = "Carte",
+    ["MMBTNS_ICONS_ENABLED"] = "Activé",
+    ["MMBTNS_ICONS_DISABLED"] = "Désactivé",
+    ["MMBTNS_ICONS_DISABLED_INSTALLED"] = "Désactivé (Installé)",
+    ["MMBTNS_ICONS_REMOVE_TT"] = "Retirer cette entrée de la liste",
+    ["MMBTNS_ICONS_REMOVE_LOCKED_TT"] = "Cet addon est actuellement chargé. Basculez son icône sur Masquer si vous ne voulez pas la voir ; vous ne pouvez retirer l'entrée qu'une fois l'addon désactivé ou désinstallé.",
+
+    ["MMBTNS_LAYOUT_HEADER"] = "Disposition",
+    ["MMBTNS_LAYOUT_FAN"] = "Disposition en éventail",
+    ["MMBTNS_LAYOUT_FAN_DESC"] = "Les icônes OneWoW et les icônes d'addon se déploient depuis le collecteur tant que le pointeur est dessus, et se replient quand le pointeur s'en va.",
+    ["MMBTNS_FAN_DIRECTION"] = "Direction",
+    ["MMBTNS_FAN_AUTO"] = "Auto",
+    ["MMBTNS_FAN_DIR_DESC"] = "Auto ouvre vers le milieu de l'écran.",
+    ["MMBTNS_FAN_SHAPE"] = "Forme",
+    ["MMBTNS_FAN_SHAPE_FAN"] = "Éventail",
+    ["MMBTNS_FAN_SHAPE_RING"] = "Anneau",
+    ["MMBTNS_FAN_SHAPE_DESC"] = "L'éventail s'ouvre dans une direction. L'anneau place les icônes tout autour.",
+    ["MMBTNS_FAN_ONEWOW"] = "Afficher les icônes OneWoW",
+    ["MMBTNS_FAN_ONEWOW_DESC"] = "Inclure les icônes de lancement rapide OneWoW dans l'éventail. Désactivé garde quand même l'icône OneWoW.",
+    ["MMBTNS_FAN_CLOSE_DELAY"] = "Délai de fermeture (secondes)",
+    ["MMBTNS_BEHAVIOR_HEADER"] = "Comportement",
+
+    ["MMBTNS_CONTEXT_LOCK"] = "Verrouiller la position",
+    ["MMBTNS_CONTEXT_REFRESH"] = "Actualiser les boutons",
+
+    ["MMBTNS_1X1_WARNING"] = "Impossible de définir une disposition 1x1 avec plusieurs boutons. Lignes max. réinitialisées à illimité.",
+
+    ["MMBTNS_COLLECT"] = "Rassembler les boutons de minicarte",
+    ["MMBTNS_COLLECT_DESC"] = "Les icônes réglées sur Collecteur passent dans le bouton OneWoW. Décochez pour les remettre sur la minicarte. Le réglage de chaque icône est conservé.",
+    ["MMBTNS_SHOW_PANEL"] = "Afficher le fond",
+    ["MMBTNS_SHOW_PANEL_DESC"] = "Decochez pour ne garder que les icones et la recherche.",
+    ["MMBTNS_PROMPT_TITLE"] = "Boutons de minicarte",
+    ["MMBTNS_PROMPT_ASK_ONE"] = "%d bouton d'addon est encore sur votre minicarte. Le déplacer dans OneWoW ?",
+    ["MMBTNS_PROMPT_ASK_MANY"] = "%d boutons d'addon sont encore sur votre minicarte. Les déplacer dans OneWoW ?",
+    ["MMBTNS_PROMPT_COLLECT"] = "Rassembler",
+    ["MMBTNS_PROMPT_LATER"] = "Pas maintenant",
+    ["MMBTNS_PROMPT_NEVER"] = "Ne plus demander",
+    ["MMBTNS_PROMPT_SETTINGS_HINT"] = "Vous pouvez toujours les rassembler dans les paramètres du Collecteur d'addons de minicarte.",
+
+    ["MMBTNS_DISABLE_RELOAD_TEXT"] = "Désactiver le Collecteur d'addons de minicarte laisse LibDBIcon et d'autres accroches de minicarte dans un mauvais état jusqu'au rechargement de l'interface (les icônes peuvent ne pas se déplacer sur une carte carrée, et la réactivation peut ne pas afficher le conteneur).\n\nRecharger l'interface maintenant pour restaurer les boutons de minicarte normaux ?",
+    ["MMBTNS_DISABLE_RELOAD_BTN"] = "Recharger l'UI",
+    ["MMBTNS_DISABLE_RELOAD_CHAT"] = "Rechargez plus tard avec |cFFFFD100/reload|r pour restaurer entièrement les boutons de minicarte.",
+
+    ["MMBTNS_PANEL_ONEWOW"] = "OneWoW",
+    ["MMBTNS_PANEL_NO_BUTTON"] = "Pas de bouton de minicarte",
+    ["MMBTNS_PANEL_LOAD_ERROR"] = "Erreur de chargement",
+    ["MMBTNS_PANEL_OUT_OF_DATE"] = "Obsolète",
+    ["MMBTNS_PANEL_ROW_HINT"] = "Cliquer pour ouvrir cet add-on",
+    ["MMBTNS_PANEL_ROW_HINT_BUTTON"] = "Cliquer pour ouvrir. Clic droit pour déplacer le bouton de minicarte.",
+    ["MMBTNS_PANEL_NOTHING"] = "Cet add-on n'a pas de fenêtre ni de commande à ouvrir.",
+    ["MMBTNS_PANEL_SHOW_1W"] = "Afficher 1W",
+    ["MMBTNS_PANEL_SHOW_1W_TIP"] = "Afficher les unités OneWoW dans la liste.",
+    ["MMBTNS_PANEL_SHOW_1W_DB"] = "Afficher la base 1W",
+    ["MMBTNS_PANEL_SHOW_1W_DB_TIP"] = "Afficher les packs de données AltTracker et Catalog.",
+    ["MMBTNS_PANEL_SHOW_DISABLED"] = "Afficher désactivés",
+    ["MMBTNS_PANEL_SHOW_DISABLED_TIP"] = "Afficher les add-ons désactivés.",
+    ["MMBTNS_PANEL_EMPTY"] = "Aucun add-on ne correspond à ces filtres.",
+})
